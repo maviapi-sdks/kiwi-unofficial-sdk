@@ -59,8 +59,8 @@ export class KiwiClient {
    *
    * Each successful request uses 5 credits.
    */
-  exploreV2(params = {}) {
-    return this.request("/explore-v2", params, []);
+  exploreDetailed(params = {}) {
+    return this.request("/explore-detailed", params, []);
   }
 
   /**
@@ -78,8 +78,8 @@ export class KiwiClient {
    *
    * Each successful request uses 5 credits.
    */
-  placesV2(params = {}) {
-    return this.request("/places-v2", params, []);
+  placesAny(params = {}) {
+    return this.request("/places-any", params, []);
   }
 
   /**
@@ -93,9 +93,9 @@ export class KiwiClient {
   }
 
   /**
-   * Checks one itinerary from /search, /search-v2 or /search-v3 again before booking:
-   * whether the same flights are still on sale, their current total price for these
-   * passengers and currency, a fresh booking link and segments, fetched_at and
+   * Checks one itinerary from /search, /search-flexible or /search-multi again before
+   * booking: whether the same flights are still on sale, their current total price for
+   * these passengers and currency, a fresh booking link and segments, fetched_at and
    * expires_at. Never cached.
    *
    * Each successful request uses 5 credits.
@@ -134,8 +134,8 @@ export class KiwiClient {
    *
    * Each successful request uses 5 credits.
    */
-  searchV2(params = {}) {
-    return this.request("/search-v2", params, []);
+  searchFlexible(params = {}) {
+    return this.request("/search-flexible", params, []);
   }
 
   /**
@@ -147,8 +147,8 @@ export class KiwiClient {
    *
    * Each successful request uses 5 credits.
    */
-  searchV3(params = {}) {
-    return this.request("/search-v3", params, []);
+  searchMulti(params = {}) {
+    return this.request("/search-multi", params, []);
   }
 
   /** GET one endpoint path. Parameters named in the path go there, the rest in the query. */

@@ -94,8 +94,8 @@ public class KiwiClient {
      *   from (string): origin. A 3-letter upper-case code is an airport (else a metro
      *     city code such as LON), an upper-case 2-letter code a country (else a continent
      *     such as EU); otherwise a name of any place type, case and accent insensitive, or
-     *     a search id from /places-v2 (Airport:CRL, Country:TR). Unclear or unknown values
-     *     answer 400 with candidates
+     *     a search id from /places-any (Airport:CRL, Country:TR). Unclear or unknown
+     *     values answer 400 with candidates
      *   to (string): optional broad scope for the destinations: a country, subdivision,
      *     region or continent (code, name or search id); 'anywhere' for every destination
      *   date_from (string): start of the departure window, YYYY-MM-DD; defaults to 30
@@ -143,7 +143,7 @@ public class KiwiClient {
      *   from (string): origin. A 3-letter upper-case code is an airport (else a metro
      *     city code such as LON), an upper-case 2-letter code a country (else a continent
      *     such as EU); otherwise a name of any place type, case and accent insensitive, or
-     *     a search id from /places-v2. Unclear or unknown values answer 400 with
+     *     a search id from /places-any. Unclear or unknown values answer 400 with
      *     candidates
      *   to (string): optional broad scope for the destinations: a country, subdivision,
      *     region or continent (code, name or search id); 'anywhere' for every destination
@@ -167,14 +167,10 @@ public class KiwiClient {
      *     QUALITY, DURATION, DATE
      *   currency (string): price currency, 3-letter ISO code; min_price and max_price
      *     use it too
-     *   limit (integer): Rows in one page, 1 to 200 (default 50)
-     *   offset (integer): Rows to skip before the page starts (default 0)
-     *   undefined (string)
-     *   undefined (string)
      *   undefined (string)
      */
-    public String exploreV2(Map<String, Object> params) {
-        return get("/explore-v2", params);
+    public String exploreDetailed(Map<String, Object> params) {
+        return get("/explore-detailed", params);
     }
 
     /**
@@ -207,14 +203,10 @@ public class KiwiClient {
      *   type (string): optional filter, one type or a comma list of city, airport,
      *     country, subdivision, region, continent, autonomous_territory, special,
      *     tourist_region. Omit for every type
-     *   limit (integer): Rows in one page, 1 to 1000 (default 50)
-     *   offset (integer): Rows to skip before the page starts (default 0)
-     *   undefined (string)
-     *   undefined (string)
      *   undefined (string)
      */
-    public String placesV2(Map<String, Object> params) {
-        return get("/places-v2", params);
+    public String placesAny(Map<String, Object> params) {
+        return get("/places-any", params);
     }
 
     /**
@@ -234,9 +226,9 @@ public class KiwiClient {
     }
 
     /**
-     * Checks one itinerary from /search, /search-v2 or /search-v3 again before booking:
-     * whether the same flights are still on sale, their current total price for these
-     * passengers and currency, a fresh booking link and segments, fetched_at and
+     * Checks one itinerary from /search, /search-flexible or /search-multi again before
+     * booking: whether the same flights are still on sale, their current total price for
+     * these passengers and currency, a fresh booking link and segments, fetched_at and
      * expires_at. Never cached.
      *
      * Each successful request uses 5 credits.
@@ -320,7 +312,7 @@ public class KiwiClient {
      *     finds SAW), else a metro city code such as LON; an upper-case 2-letter code a
      *     country (else a continent such as EU); otherwise a name of any place type (city,
      *     airport, subdivision, country, region, continent), case and accent insensitive,
-     *     or a search id from /places-v2 (Airport:CRL, Country:TR). Unclear or unknown
+     *     or a search id from /places-any (Airport:CRL, Country:TR). Unclear or unknown
      *     values answer 400 with candidates
      *   to (string): destination, same rules as from, plus 'anywhere'
      *   date_from (string): start of the departure window, YYYY-MM-DD; defaults to 30
@@ -343,14 +335,10 @@ public class KiwiClient {
      *     QUALITY, PRICE, DURATION
      *   currency (string): price currency, 3-letter ISO code; min_price and max_price
      *     use it too
-     *   limit (integer): Rows in one page, 1 to 200 (default 50)
-     *   offset (integer): Rows to skip before the page starts (default 0)
-     *   undefined (string)
-     *   undefined (string)
      *   undefined (string)
      */
-    public String searchV2(Map<String, Object> params) {
-        return get("/search-v2", params);
+    public String searchFlexible(Map<String, Object> params) {
+        return get("/search-flexible", params);
     }
 
     /**
@@ -367,7 +355,7 @@ public class KiwiClient {
      *     LON,STN). Each item: a 3-letter upper-case code is an airport (else a metro city
      *     code such as LON), an upper-case 2-letter code a country (else a continent);
      *     otherwise a name of any place type, case and accent insensitive, or a search id
-     *     from /places-v2 (Airport:CRL). Names containing a comma need their search id.
+     *     from /places-any (Airport:CRL). Names containing a comma need their search id.
      *     Unclear items answer 400 with candidates
      *   to (string): destination: one place or a comma list of up to 3, same rules, or
      *     'anywhere' alone
@@ -399,14 +387,10 @@ public class KiwiClient {
      *     of: QUALITY, PRICE, DURATION
      *   currency (string): price currency, 3-letter ISO code; min_price and max_price
      *     use it too
-     *   limit (integer): Rows in one page, 1 to 200 (default 50)
-     *   offset (integer): Rows to skip before the page starts (default 0)
-     *   undefined (string)
-     *   undefined (string)
      *   undefined (string)
      */
-    public String searchV3(Map<String, Object> params) {
-        return get("/search-v3", params);
+    public String searchMulti(Map<String, Object> params) {
+        return get("/search-multi", params);
     }
 
     private static String first(String... values) {

@@ -74,8 +74,8 @@ class KiwiClient
      *   $from (string): origin. A 3-letter upper-case code is an airport (else a metro
      *     city code such as LON), an upper-case 2-letter code a country (else a continent
      *     such as EU); otherwise a name of any place type, case and accent insensitive, or
-     *     a search id from /places-v2 (Airport:CRL, Country:TR). Unclear or unknown values
-     *     answer 400 with candidates
+     *     a search id from /places-any (Airport:CRL, Country:TR). Unclear or unknown
+     *     values answer 400 with candidates
      *   $to (string): optional broad scope for the destinations: a country, subdivision,
      *     region or continent (code, name or search id); 'anywhere' for every destination
      *   $date_from (string): start of the departure window, YYYY-MM-DD; defaults to 30
@@ -126,7 +126,7 @@ class KiwiClient
      *   $from (string): origin. A 3-letter upper-case code is an airport (else a metro
      *     city code such as LON), an upper-case 2-letter code a country (else a continent
      *     such as EU); otherwise a name of any place type, case and accent insensitive, or
-     *     a search id from /places-v2. Unclear or unknown values answer 400 with
+     *     a search id from /places-any. Unclear or unknown values answer 400 with
      *     candidates
      *   $to (string): optional broad scope for the destinations: a country, subdivision,
      *     region or continent (code, name or search id); 'anywhere' for every destination
@@ -150,17 +150,13 @@ class KiwiClient
      *     QUALITY, DURATION, DATE
      *   $currency (string): price currency, 3-letter ISO code; min_price and max_price
      *     use it too
-     *   $limit (integer): Rows in one page, 1 to 200 (default 50)
-     *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
      *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function exploreV2(?string $from = null, ?string $to = null, ?string $date_from = null, ?string $date_to = null, ?string $return_from = null, ?string $return_to = null, ?string $min_price = null, ?string $max_price = null, ?string $max_stops = null, ?int $adults = null, ?int $children = null, ?int $infants = null, ?string $sort = null, ?string $currency = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function exploreDetailed(?string $from = null, ?string $to = null, ?string $date_from = null, ?string $date_to = null, ?string $return_from = null, ?string $return_to = null, ?string $min_price = null, ?string $max_price = null, ?string $max_stops = null, ?int $adults = null, ?int $children = null, ?int $infants = null, ?string $sort = null, ?string $currency = null, ?string $undefined = null): array
     {
-        return $this->get('/explore-v2', ['from' => $from, 'to' => $to, 'date_from' => $date_from, 'date_to' => $date_to, 'return_from' => $return_from, 'return_to' => $return_to, 'min_price' => $min_price, 'max_price' => $max_price, 'max_stops' => $max_stops, 'adults' => $adults, 'children' => $children, 'infants' => $infants, 'sort' => $sort, 'currency' => $currency, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/explore-detailed', ['from' => $from, 'to' => $to, 'date_from' => $date_from, 'date_to' => $date_to, 'return_from' => $return_from, 'return_to' => $return_to, 'min_price' => $min_price, 'max_price' => $max_price, 'max_stops' => $max_stops, 'adults' => $adults, 'children' => $children, 'infants' => $infants, 'sort' => $sort, 'currency' => $currency, undefined => $undefined]);
     }
 
     /**
@@ -196,17 +192,13 @@ class KiwiClient
      *   $type (string): optional filter, one type or a comma list of city, airport,
      *     country, subdivision, region, continent, autonomous_territory, special,
      *     tourist_region. Omit for every type
-     *   $limit (integer): Rows in one page, 1 to 1000 (default 50)
-     *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
      *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function placesV2(?string $q = null, ?string $type = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function placesAny(?string $q = null, ?string $type = null, ?string $undefined = null): array
     {
-        return $this->get('/places-v2', ['q' => $q, 'type' => $type, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/places-any', ['q' => $q, 'type' => $type, undefined => $undefined]);
     }
 
     /**
@@ -229,9 +221,9 @@ class KiwiClient
     }
 
     /**
-     * Checks one itinerary from /search, /search-v2 or /search-v3 again before booking:
-     * whether the same flights are still on sale, their current total price for these
-     * passengers and currency, a fresh booking link and segments, fetched_at and
+     * Checks one itinerary from /search, /search-flexible or /search-multi again before
+     * booking: whether the same flights are still on sale, their current total price for
+     * these passengers and currency, a fresh booking link and segments, fetched_at and
      * expires_at. Never cached.
      *
      * Each successful request uses 5 credits.
@@ -324,7 +316,7 @@ class KiwiClient
      *     finds SAW), else a metro city code such as LON; an upper-case 2-letter code a
      *     country (else a continent such as EU); otherwise a name of any place type (city,
      *     airport, subdivision, country, region, continent), case and accent insensitive,
-     *     or a search id from /places-v2 (Airport:CRL, Country:TR). Unclear or unknown
+     *     or a search id from /places-any (Airport:CRL, Country:TR). Unclear or unknown
      *     values answer 400 with candidates
      *   $to (string): destination, same rules as from, plus 'anywhere'
      *   $date_from (string): start of the departure window, YYYY-MM-DD; defaults to 30
@@ -347,17 +339,13 @@ class KiwiClient
      *     QUALITY, PRICE, DURATION
      *   $currency (string): price currency, 3-letter ISO code; min_price and max_price
      *     use it too
-     *   $limit (integer): Rows in one page, 1 to 200 (default 50)
-     *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
      *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function searchV2(?string $from = null, ?string $to = null, ?string $date_from = null, ?string $date_to = null, ?string $return_from = null, ?string $return_to = null, ?string $min_price = null, ?string $max_price = null, ?string $max_stops = null, ?int $adults = null, ?int $children = null, ?int $infants = null, ?string $cabin = null, ?string $sort = null, ?string $currency = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function searchFlexible(?string $from = null, ?string $to = null, ?string $date_from = null, ?string $date_to = null, ?string $return_from = null, ?string $return_to = null, ?string $min_price = null, ?string $max_price = null, ?string $max_stops = null, ?int $adults = null, ?int $children = null, ?int $infants = null, ?string $cabin = null, ?string $sort = null, ?string $currency = null, ?string $undefined = null): array
     {
-        return $this->get('/search-v2', ['from' => $from, 'to' => $to, 'date_from' => $date_from, 'date_to' => $date_to, 'return_from' => $return_from, 'return_to' => $return_to, 'min_price' => $min_price, 'max_price' => $max_price, 'max_stops' => $max_stops, 'adults' => $adults, 'children' => $children, 'infants' => $infants, 'cabin' => $cabin, 'sort' => $sort, 'currency' => $currency, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/search-flexible', ['from' => $from, 'to' => $to, 'date_from' => $date_from, 'date_to' => $date_to, 'return_from' => $return_from, 'return_to' => $return_to, 'min_price' => $min_price, 'max_price' => $max_price, 'max_stops' => $max_stops, 'adults' => $adults, 'children' => $children, 'infants' => $infants, 'cabin' => $cabin, 'sort' => $sort, 'currency' => $currency, undefined => $undefined]);
     }
 
     /**
@@ -374,7 +362,7 @@ class KiwiClient
      *     LON,STN). Each item: a 3-letter upper-case code is an airport (else a metro city
      *     code such as LON), an upper-case 2-letter code a country (else a continent);
      *     otherwise a name of any place type, case and accent insensitive, or a search id
-     *     from /places-v2 (Airport:CRL). Names containing a comma need their search id.
+     *     from /places-any (Airport:CRL). Names containing a comma need their search id.
      *     Unclear items answer 400 with candidates
      *   $to (string): destination: one place or a comma list of up to 3, same rules, or
      *     'anywhere' alone
@@ -406,17 +394,13 @@ class KiwiClient
      *     of: QUALITY, PRICE, DURATION
      *   $currency (string): price currency, 3-letter ISO code; min_price and max_price
      *     use it too
-     *   $limit (integer): Rows in one page, 1 to 200 (default 50)
-     *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
      *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function searchV3(?string $from = null, ?string $to = null, ?string $date_from = null, ?string $date_to = null, ?string $return_from = null, ?string $return_to = null, ?string $departure_from = null, ?string $departure_to = null, ?string $arrival_from = null, ?string $arrival_to = null, ?string $min_price = null, ?string $max_price = null, ?string $max_stops = null, ?int $adults = null, ?int $children = null, ?int $infants = null, ?string $cabin = null, ?string $sort = null, ?string $currency = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function searchMulti(?string $from = null, ?string $to = null, ?string $date_from = null, ?string $date_to = null, ?string $return_from = null, ?string $return_to = null, ?string $departure_from = null, ?string $departure_to = null, ?string $arrival_from = null, ?string $arrival_to = null, ?string $min_price = null, ?string $max_price = null, ?string $max_stops = null, ?int $adults = null, ?int $children = null, ?int $infants = null, ?string $cabin = null, ?string $sort = null, ?string $currency = null, ?string $undefined = null): array
     {
-        return $this->get('/search-v3', ['from' => $from, 'to' => $to, 'date_from' => $date_from, 'date_to' => $date_to, 'return_from' => $return_from, 'return_to' => $return_to, 'departure_from' => $departure_from, 'departure_to' => $departure_to, 'arrival_from' => $arrival_from, 'arrival_to' => $arrival_to, 'min_price' => $min_price, 'max_price' => $max_price, 'max_stops' => $max_stops, 'adults' => $adults, 'children' => $children, 'infants' => $infants, 'cabin' => $cabin, 'sort' => $sort, 'currency' => $currency, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/search-multi', ['from' => $from, 'to' => $to, 'date_from' => $date_from, 'date_to' => $date_to, 'return_from' => $return_from, 'return_to' => $return_to, 'departure_from' => $departure_from, 'departure_to' => $departure_to, 'arrival_from' => $arrival_from, 'arrival_to' => $arrival_to, 'min_price' => $min_price, 'max_price' => $max_price, 'max_stops' => $max_stops, 'adults' => $adults, 'children' => $children, 'infants' => $infants, 'cabin' => $cabin, 'sort' => $sort, 'currency' => $currency, undefined => $undefined]);
     }
 
     /**

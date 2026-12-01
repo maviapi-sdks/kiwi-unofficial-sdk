@@ -97,8 +97,8 @@ func (c *Client) AirportsNear(ctx context.Context, params Params) (json.RawMessa
 //   - from (string): origin. A 3-letter upper-case code is an airport (else a metro
 //     city code such as LON), an upper-case 2-letter code a country (else a continent
 //     such as EU); otherwise a name of any place type, case and accent insensitive, or
-//     a search id from /places-v2 (Airport:CRL, Country:TR). Unclear or unknown values
-//     answer 400 with candidates
+//     a search id from /places-any (Airport:CRL, Country:TR). Unclear or unknown
+//     values answer 400 with candidates
 //   - to (string): optional broad scope for the destinations: a country, subdivision,
 //     region or continent (code, name or search id); 'anywhere' for every destination
 //   - date_from (string): start of the departure window, YYYY-MM-DD; defaults to 30
@@ -132,7 +132,7 @@ func (c *Client) Explore(ctx context.Context, params Params) (json.RawMessage, e
 	return c.get(ctx, "/explore", params)
 }
 
-// ExploreV2: The cheapest flight to every destination city from a place, like kiwi.com's
+// ExploreDetailed: The cheapest flight to every destination city from a place, like kiwi.com's
 // 'anywhere' search, with that flight on every row: airlines, stops, duration, local
 // and UTC departure and arrival, segments and booking link (and the return leg for
 // round trips). Same filters and destination fields as /explore; at most the first 200
@@ -145,7 +145,7 @@ func (c *Client) Explore(ctx context.Context, params Params) (json.RawMessage, e
 //   - from (string): origin. A 3-letter upper-case code is an airport (else a metro
 //     city code such as LON), an upper-case 2-letter code a country (else a continent
 //     such as EU); otherwise a name of any place type, case and accent insensitive, or
-//     a search id from /places-v2. Unclear or unknown values answer 400 with
+//     a search id from /places-any. Unclear or unknown values answer 400 with
 //     candidates
 //   - to (string): optional broad scope for the destinations: a country, subdivision,
 //     region or continent (code, name or search id); 'anywhere' for every destination
@@ -169,13 +169,9 @@ func (c *Client) Explore(ctx context.Context, params Params) (json.RawMessage, e
 //     QUALITY, DURATION, DATE
 //   - currency (string): price currency, 3-letter ISO code; min_price and max_price
 //     use it too
-//   - limit (integer): Rows in one page, 1 to 200 (default 50)
-//   - offset (integer): Rows to skip before the page starts (default 0)
 //   - undefined (string)
-//   - undefined (string)
-//   - undefined (string)
-func (c *Client) ExploreV2(ctx context.Context, params Params) (json.RawMessage, error) {
-	return c.get(ctx, "/explore-v2", params)
+func (c *Client) ExploreDetailed(ctx context.Context, params Params) (json.RawMessage, error) {
+	return c.get(ctx, "/explore-detailed", params)
 }
 
 // Places: Kiwi locations of one type matching a name or IATA code, best match first.
@@ -196,7 +192,7 @@ func (c *Client) Places(ctx context.Context, params Params) (json.RawMessage, er
 	return c.get(ctx, "/places", params)
 }
 
-// PlacesV2: Kiwi locations of every type matching a name or code, best match first; each row has
+// PlacesAny: Kiwi locations of every type matching a name or code, best match first; each row has
 // its country and a search_id for the flight searches.
 //
 // Each successful request uses 5 credits.
@@ -207,13 +203,9 @@ func (c *Client) Places(ctx context.Context, params Params) (json.RawMessage, er
 //   - type (string): optional filter, one type or a comma list of city, airport,
 //     country, subdivision, region, continent, autonomous_territory, special,
 //     tourist_region. Omit for every type
-//   - limit (integer): Rows in one page, 1 to 1000 (default 50)
-//   - offset (integer): Rows to skip before the page starts (default 0)
 //   - undefined (string)
-//   - undefined (string)
-//   - undefined (string)
-func (c *Client) PlacesV2(ctx context.Context, params Params) (json.RawMessage, error) {
-	return c.get(ctx, "/places-v2", params)
+func (c *Client) PlacesAny(ctx context.Context, params Params) (json.RawMessage, error) {
+	return c.get(ctx, "/places-any", params)
 }
 
 // PlacesById: One Kiwi location by id or code: name, type, codes, city, country, region,
@@ -231,9 +223,9 @@ func (c *Client) PlacesById(ctx context.Context, params Params) (json.RawMessage
 	return c.get(ctx, "/places/{id}", params, "id")
 }
 
-// Revalidate: Checks one itinerary from /search, /search-v2 or /search-v3 again before booking:
-// whether the same flights are still on sale, their current total price for these
-// passengers and currency, a fresh booking link and segments, fetched_at and
+// Revalidate: Checks one itinerary from /search, /search-flexible or /search-multi again before
+// booking: whether the same flights are still on sale, their current total price for
+// these passengers and currency, a fresh booking link and segments, fetched_at and
 // expires_at. Never cached.
 //
 // Each successful request uses 5 credits.
@@ -300,7 +292,7 @@ func (c *Client) Search(ctx context.Context, params Params) (json.RawMessage, er
 	return c.get(ctx, "/search", params)
 }
 
-// SearchV2: Flight itineraries for departure (and optional return) date windows, with prices,
+// SearchFlexible: Flight itineraries for departure (and optional return) date windows, with prices,
 // segments, airlines, local and UTC times and booking links. The list holds at most
 // cap (50) itineraries, in the order of sort; capped is true when kiwi.com had more
 // for the search than were returned, so narrow the search (dates, places, price,
@@ -315,7 +307,7 @@ func (c *Client) Search(ctx context.Context, params Params) (json.RawMessage, er
 //     finds SAW), else a metro city code such as LON; an upper-case 2-letter code a
 //     country (else a continent such as EU); otherwise a name of any place type (city,
 //     airport, subdivision, country, region, continent), case and accent insensitive,
-//     or a search id from /places-v2 (Airport:CRL, Country:TR). Unclear or unknown
+//     or a search id from /places-any (Airport:CRL, Country:TR). Unclear or unknown
 //     values answer 400 with candidates
 //   - to (string): destination, same rules as from, plus 'anywhere'
 //   - date_from (string): start of the departure window, YYYY-MM-DD; defaults to 30
@@ -338,16 +330,12 @@ func (c *Client) Search(ctx context.Context, params Params) (json.RawMessage, er
 //     QUALITY, PRICE, DURATION
 //   - currency (string): price currency, 3-letter ISO code; min_price and max_price
 //     use it too
-//   - limit (integer): Rows in one page, 1 to 200 (default 50)
-//   - offset (integer): Rows to skip before the page starts (default 0)
 //   - undefined (string)
-//   - undefined (string)
-//   - undefined (string)
-func (c *Client) SearchV2(ctx context.Context, params Params) (json.RawMessage, error) {
-	return c.get(ctx, "/search-v2", params)
+func (c *Client) SearchFlexible(ctx context.Context, params Params) (json.RawMessage, error) {
+	return c.get(ctx, "/search-flexible", params)
 }
 
-// SearchV3: Every itinerary kiwi.com has for up to 3 origins and 3 destinations over departure
+// SearchMulti: Every itinerary kiwi.com has for up to 3 origins and 3 destinations over departure
 // (and return) date windows, with local departure and arrival time windows. Each
 // itinerary names the origin and destination it matched (origin, destination), its
 // fetch time and when its quoted price expires; total_estimate counts them and
@@ -361,7 +349,7 @@ func (c *Client) SearchV2(ctx context.Context, params Params) (json.RawMessage, 
 //     LON,STN). Each item: a 3-letter upper-case code is an airport (else a metro city
 //     code such as LON), an upper-case 2-letter code a country (else a continent);
 //     otherwise a name of any place type, case and accent insensitive, or a search id
-//     from /places-v2 (Airport:CRL). Names containing a comma need their search id.
+//     from /places-any (Airport:CRL). Names containing a comma need their search id.
 //     Unclear items answer 400 with candidates
 //   - to (string): destination: one place or a comma list of up to 3, same rules, or
 //     'anywhere' alone
@@ -393,13 +381,9 @@ func (c *Client) SearchV2(ctx context.Context, params Params) (json.RawMessage, 
 //     of: QUALITY, PRICE, DURATION
 //   - currency (string): price currency, 3-letter ISO code; min_price and max_price
 //     use it too
-//   - limit (integer): Rows in one page, 1 to 200 (default 50)
-//   - offset (integer): Rows to skip before the page starts (default 0)
 //   - undefined (string)
-//   - undefined (string)
-//   - undefined (string)
-func (c *Client) SearchV3(ctx context.Context, params Params) (json.RawMessage, error) {
-	return c.get(ctx, "/search-v3", params)
+func (c *Client) SearchMulti(ctx context.Context, params Params) (json.RawMessage, error) {
+	return c.get(ctx, "/search-multi", params)
 }
 
 func (c *Client) get(ctx context.Context, path string, params Params, required ...string) (json.RawMessage, error) {

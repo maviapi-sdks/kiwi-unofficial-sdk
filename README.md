@@ -154,15 +154,15 @@ Console.WriteLine(result);
 |---|---|---|
 | [`GET /airports-near`](#get-airports-near) | Airports within a radius of a point, nearest first, with distance, city, country, time zone and Kiwi popularity. | 5 |
 | [`GET /explore`](#get-explore) | The cheapest flight to every destination city from a place, like kiwi.com's 'anywhere' search: one row per city with price, origin and destination airports, local and UTC times and, for round trips, nights and return date. | 5 |
-| [`GET /explore-v2`](#get-explore-v2) | The cheapest flight to every destination city from a place, like kiwi.com's 'anywhere' search, with that flight on every row: airlines, stops, duration, local and UTC departure and arrival, segments and booking link (and the return leg for round trips). | 5 |
+| [`GET /explore-detailed`](#get-explore-detailed) | The cheapest flight to every destination city from a place, like kiwi.com's 'anywhere' search, with that flight on every row: airlines, stops, duration, local and UTC departure and arrival, segments and booking link (and the return leg for round trips). | 5 |
 | [`GET /places`](#get-places) | Kiwi locations of one type matching a name or IATA code, best match first. | 5 |
-| [`GET /places-v2`](#get-places-v2) | Kiwi locations of every type matching a name or code, best match first; each row has its country and a search_id for the flight searches. | 5 |
+| [`GET /places-any`](#get-places-any) | Kiwi locations of every type matching a name or code, best match first; each row has its country and a search_id for the flight searches. | 5 |
 | [`GET /places/{id}`](#get-placesid) | One Kiwi location by id or code: name, type, codes, city, country, region, continent, time zone, population and coordinates. | 5 |
-| [`GET /revalidate`](#get-revalidate) | Checks one itinerary from /search, /search-v2 or /search-v3 again before booking: whether the same flights are still on sale, their current total price for these passengers and currency, a fresh booking link and segments, fetched_at and expires_at. | 5 |
+| [`GET /revalidate`](#get-revalidate) | Checks one itinerary from /search, /search-flexible or /search-multi again before booking: whether the same flights are still on sale, their current total price for these passengers and currency, a fresh booking link and segments, fetched_at and expires_at. | 5 |
 | [`GET /routes`](#get-routes) | Published city-pair routes (cheap-flights pages) from one of Kiwi's route sitemaps, in sitemap order. | 5 |
 | [`GET /search`](#get-search) | Flight itineraries for one departure day (and optional return day): prices, airlines, segments, local and UTC times and booking links, as kiwi.com ranks them (at most 25 per search). | 5 |
-| [`GET /search-v2`](#get-search-v2) | Flight itineraries for departure (and optional return) date windows, with prices, segments, airlines, local and UTC times and booking links. | 5 |
-| [`GET /search-v3`](#get-search-v3) | Every itinerary kiwi.com has for up to 3 origins and 3 destinations over departure (and return) date windows, with local departure and arrival time windows. | 5 |
+| [`GET /search-flexible`](#get-search-flexible) | Flight itineraries for departure (and optional return) date windows, with prices, segments, airlines, local and UTC times and booking links. | 5 |
+| [`GET /search-multi`](#get-search-multi) | Every itinerary kiwi.com has for up to 3 origins and 3 destinations over departure (and return) date windows, with local departure and arrival time windows. | 5 |
 
 Try each one in the browser on the [Kiwi.com API page](https://maviapi.com/apis/kiwi?utm_source=github&utm_medium=readme&utm_campaign=sdk-kiwi).
 
@@ -186,7 +186,7 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 
 ## Endpoint reference
 
-Base URL: `https://api.maviapi.com/v1/sites/kiwi`. API version 2026-11-27. The same contract is in [`openapi.json`](openapi.json).
+Base URL: `https://api.maviapi.com/v1/sites/kiwi`. API version 2026-12-01. The same contract is in [`openapi.json`](openapi.json).
 
 ### `GET /airports-near`
 
@@ -284,7 +284,7 @@ Methods: `explore` (Python, JavaScript/TypeScript, PHP, Ruby, Java) · `Explore`
 
 Parameters:
 
-- `from` (string, optional): origin. A 3-letter upper-case code is an airport (else a metro city code such as LON), an upper-case 2-letter code a country (else a continent such as EU); otherwise a name of any place type, case and accent insensitive, or a search id from /places-v2 (Airport:CRL, Country:TR). Unclear or unknown values answer 400 with candidates. Example: `London`.
+- `from` (string, optional): origin. A 3-letter upper-case code is an airport (else a metro city code such as LON), an upper-case 2-letter code a country (else a continent such as EU); otherwise a name of any place type, case and accent insensitive, or a search id from /places-any (Airport:CRL, Country:TR). Unclear or unknown values answer 400 with candidates. Example: `London`.
 - `to` (string, optional): optional broad scope for the destinations: a country, subdivision, region or continent (code, name or search id); 'anywhere' for every destination. Example: `anywhere`.
 - `date_from` (string, optional): start of the departure window, YYYY-MM-DD; defaults to 30 days from today.
 - `date_to` (string, optional): end of the departure window, YYYY-MM-DD, inclusive; defaults to date_from.
@@ -426,17 +426,17 @@ Parameters:
 
 </details>
 
-### `GET /explore-v2`
+### `GET /explore-detailed`
 
 The cheapest flight to every destination city from a place, like kiwi.com's 'anywhere' search, with that flight on every row: airlines, stops, duration, local and UTC departure and arrival, segments and booking link (and the return leg for round trips). Same filters and destination fields as /explore; at most the first 200 cities.
 
 Each successful request uses 5 credits.
 
-Methods: `explore_v2` (Python, Ruby) · `exploreV2` (JavaScript/TypeScript, PHP, Java) · `ExploreV2` (Go) · `ExploreV2Async` (C#)
+Methods: `explore_detailed` (Python, Ruby) · `exploreDetailed` (JavaScript/TypeScript, PHP, Java) · `ExploreDetailed` (Go) · `ExploreDetailedAsync` (C#)
 
 Parameters:
 
-- `from` (string, optional): origin. A 3-letter upper-case code is an airport (else a metro city code such as LON), an upper-case 2-letter code a country (else a continent such as EU); otherwise a name of any place type, case and accent insensitive, or a search id from /places-v2. Unclear or unknown values answer 400 with candidates. Example: `London`.
+- `from` (string, optional): origin. A 3-letter upper-case code is an airport (else a metro city code such as LON), an upper-case 2-letter code a country (else a continent such as EU); otherwise a name of any place type, case and accent insensitive, or a search id from /places-any. Unclear or unknown values answer 400 with candidates. Example: `London`.
 - `to` (string, optional): optional broad scope for the destinations: a country, subdivision, region or continent (code, name or search id); 'anywhere' for every destination. Example: `anywhere`.
 - `date_from` (string, optional): start of the departure window, YYYY-MM-DD; defaults to 30 days from today.
 - `date_to` (string, optional): end of the departure window, YYYY-MM-DD, inclusive; defaults to date_from.
@@ -450,10 +450,6 @@ Parameters:
 - `infants` (integer, optional): infant passengers, at most one per adult. Example: `0`.
 - `sort` (string, optional): order of the cities (and which flight sets the destination price): PRICE (cheapest first), POPULARITY, QUALITY, DURATION or DATE. The flight on each row is that city's cheapest itinerary. One of: `PRICE`, `POPULARITY`, `QUALITY`, `DURATION`, `DATE`. Example: `PRICE`.
 - `currency` (string, optional): price currency, 3-letter ISO code; min_price and max_price use it too. Example: `eur`.
-- `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
-- `offset` (integer, optional): Rows to skip before the page starts (default 0).
-- `undefined` (string, optional)
-- `undefined` (string, optional)
 - `undefined` (string, optional)
 
 <details>
@@ -629,14 +625,6 @@ Parameters:
   },
   "cached": null,
   "source": null,
-  "pagination": {
-    "total": null,
-    "limit": null,
-    "offset": null,
-    "count": null,
-    "has_more": null,
-    "next_cursor": null
-  },
   "fetched_at": null,
   "age": null
 }
@@ -720,22 +708,18 @@ Parameters:
 
 </details>
 
-### `GET /places-v2`
+### `GET /places-any`
 
 Kiwi locations of every type matching a name or code, best match first; each row has its country and a search_id for the flight searches.
 
 Each successful request uses 5 credits.
 
-Methods: `places_v2` (Python, Ruby) · `placesV2` (JavaScript/TypeScript, PHP, Java) · `PlacesV2` (Go) · `PlacesV2Async` (C#)
+Methods: `places_any` (Python, Ruby) · `placesAny` (JavaScript/TypeScript, PHP, Java) · `PlacesAny` (Go) · `PlacesAnyAsync` (C#)
 
 Parameters:
 
 - `q` (string, optional): place name or code (case and accent insensitive). Example: `CRL`.
 - `type` (string, optional): optional filter, one type or a comma list of city, airport, country, subdivision, region, continent, autonomous_territory, special, tourist_region. Omit for every type.
-- `limit` (integer, optional): Rows in one page, 1 to 1000 (default 50).
-- `offset` (integer, optional): Rows to skip before the page starts (default 0).
-- `undefined` (string, optional)
-- `undefined` (string, optional)
 - `undefined` (string, optional)
 
 <details>
@@ -788,14 +772,6 @@ Parameters:
   },
   "cached": null,
   "source": null,
-  "pagination": {
-    "total": null,
-    "limit": null,
-    "offset": null,
-    "count": null,
-    "has_more": null,
-    "next_cursor": null
-  },
   "fetched_at": null,
   "age": null
 }
@@ -860,7 +836,7 @@ Parameters:
 
 ### `GET /revalidate`
 
-Checks one itinerary from /search, /search-v2 or /search-v3 again before booking: whether the same flights are still on sale, their current total price for these passengers and currency, a fresh booking link and segments, fetched_at and expires_at. Never cached.
+Checks one itinerary from /search, /search-flexible or /search-multi again before booking: whether the same flights are still on sale, their current total price for these passengers and currency, a fresh booking link and segments, fetched_at and expires_at. Never cached.
 
 Each successful request uses 5 credits.
 
@@ -1191,17 +1167,17 @@ Parameters:
 
 </details>
 
-### `GET /search-v2`
+### `GET /search-flexible`
 
 Flight itineraries for departure (and optional return) date windows, with prices, segments, airlines, local and UTC times and booking links. The list holds at most cap (50) itineraries, in the order of sort; capped is true when kiwi.com had more for the search than were returned, so narrow the search (dates, places, price, stops) to see the rest.
 
 Each successful request uses 5 credits.
 
-Methods: `search_v2` (Python, Ruby) · `searchV2` (JavaScript/TypeScript, PHP, Java) · `SearchV2` (Go) · `SearchV2Async` (C#)
+Methods: `search_flexible` (Python, Ruby) · `searchFlexible` (JavaScript/TypeScript, PHP, Java) · `SearchFlexible` (Go) · `SearchFlexibleAsync` (C#)
 
 Parameters:
 
-- `from` (string, optional): origin. A 3-letter upper-case code is an airport, searched together with the other airports of its metro area as kiwi.com does (IST also finds SAW), else a metro city code such as LON; an upper-case 2-letter code a country (else a continent such as EU); otherwise a name of any place type (city, airport, subdivision, country, region, continent), case and accent insensitive, or a search id from /places-v2 (Airport:CRL, Country:TR). Unclear or unknown values answer 400 with candidates. Example: `CRL`.
+- `from` (string, optional): origin. A 3-letter upper-case code is an airport, searched together with the other airports of its metro area as kiwi.com does (IST also finds SAW), else a metro city code such as LON; an upper-case 2-letter code a country (else a continent such as EU); otherwise a name of any place type (city, airport, subdivision, country, region, continent), case and accent insensitive, or a search id from /places-any (Airport:CRL, Country:TR). Unclear or unknown values answer 400 with candidates. Example: `CRL`.
 - `to` (string, optional): destination, same rules as from, plus 'anywhere'. Example: `Europe`.
 - `date_from` (string, optional): start of the departure window, YYYY-MM-DD; defaults to 30 days from today.
 - `date_to` (string, optional): end of the departure window, YYYY-MM-DD, inclusive; defaults to date_from.
@@ -1216,10 +1192,6 @@ Parameters:
 - `cabin` (string, optional): cabin class. One of: `ECONOMY`, `PREMIUM_ECONOMY`, `BUSINESS`, `FIRST`. Example: `ECONOMY`.
 - `sort` (string, optional): order of the list: QUALITY (kiwi.com's best first, then the rest of what it has), PRICE (cheapest first) or DURATION (shortest first). One of: `QUALITY`, `PRICE`, `DURATION`. Example: `QUALITY`.
 - `currency` (string, optional): price currency, 3-letter ISO code; min_price and max_price use it too. Example: `eur`.
-- `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
-- `offset` (integer, optional): Rows to skip before the page starts (default 0).
-- `undefined` (string, optional)
-- `undefined` (string, optional)
 - `undefined` (string, optional)
 
 <details>
@@ -1354,14 +1326,6 @@ Parameters:
   },
   "cached": null,
   "source": null,
-  "pagination": {
-    "total": null,
-    "limit": null,
-    "offset": null,
-    "count": null,
-    "has_more": null,
-    "next_cursor": null
-  },
   "fetched_at": null,
   "age": null
 }
@@ -1369,17 +1333,17 @@ Parameters:
 
 </details>
 
-### `GET /search-v3`
+### `GET /search-multi`
 
 Every itinerary kiwi.com has for up to 3 origins and 3 destinations over departure (and return) date windows, with local departure and arrival time windows. Each itinerary names the origin and destination it matched (origin, destination), its fetch time and when its quoted price expires; total_estimate counts them and total_exact says whether none of the underlying searches was cut off.
 
 Each successful request uses 5 credits.
 
-Methods: `search_v3` (Python, Ruby) · `searchV3` (JavaScript/TypeScript, PHP, Java) · `SearchV3` (Go) · `SearchV3Async` (C#)
+Methods: `search_multi` (Python, Ruby) · `searchMulti` (JavaScript/TypeScript, PHP, Java) · `SearchMulti` (Go) · `SearchMultiAsync` (C#)
 
 Parameters:
 
-- `from` (string, optional): origin: one place or a comma list of up to 3 (BRU,CRL or LON,STN). Each item: a 3-letter upper-case code is an airport (else a metro city code such as LON), an upper-case 2-letter code a country (else a continent); otherwise a name of any place type, case and accent insensitive, or a search id from /places-v2 (Airport:CRL). Names containing a comma need their search id. Unclear items answer 400 with candidates. Example: `BRU,CRL`.
+- `from` (string, optional): origin: one place or a comma list of up to 3 (BRU,CRL or LON,STN). Each item: a 3-letter upper-case code is an airport (else a metro city code such as LON), an upper-case 2-letter code a country (else a continent); otherwise a name of any place type, case and accent insensitive, or a search id from /places-any (Airport:CRL). Names containing a comma need their search id. Unclear items answer 400 with candidates. Example: `BRU,CRL`.
 - `to` (string, optional): destination: one place or a comma list of up to 3, same rules, or 'anywhere' alone. Example: `BCN`.
 - `date_from` (string, optional): start of the departure window, YYYY-MM-DD; defaults to 30 days from today.
 - `date_to` (string, optional): end of the departure window, YYYY-MM-DD, inclusive, at most 92 days after date_from; defaults to date_from.
@@ -1398,10 +1362,6 @@ Parameters:
 - `cabin` (string, optional): cabin class. One of: `ECONOMY`, `PREMIUM_ECONOMY`, `BUSINESS`, `FIRST`. Example: `ECONOMY`.
 - `sort` (string, optional): PRICE or DURATION sort all itineraries; QUALITY keeps kiwi.com's ranking inside each part of the search (the best of each first), then price. One of: `QUALITY`, `PRICE`, `DURATION`. Example: `QUALITY`.
 - `currency` (string, optional): price currency, 3-letter ISO code; min_price and max_price use it too. Example: `eur`.
-- `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
-- `offset` (integer, optional): Rows to skip before the page starts (default 0).
-- `undefined` (string, optional)
-- `undefined` (string, optional)
 - `undefined` (string, optional)
 
 <details>
@@ -1567,14 +1527,6 @@ Parameters:
   },
   "cached": null,
   "source": null,
-  "pagination": {
-    "total": null,
-    "limit": null,
-    "offset": null,
-    "count": null,
-    "has_more": null,
-    "next_cursor": null
-  },
   "fetched_at": null,
   "age": null
 }

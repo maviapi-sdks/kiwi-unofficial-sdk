@@ -83,8 +83,8 @@ class KiwiClient:
           from_ (string): origin. A 3-letter upper-case code is an airport (else a metro
             city code such as LON), an upper-case 2-letter code a country (else a continent
             such as EU); otherwise a name of any place type, case and accent insensitive, or
-            a search id from /places-v2 (Airport:CRL, Country:TR). Unclear or unknown values
-            answer 400 with candidates
+            a search id from /places-any (Airport:CRL, Country:TR). Unclear or unknown
+            values answer 400 with candidates
           to (string): optional broad scope for the destinations: a country, subdivision,
             region or continent (code, name or search id); 'anywhere' for every destination
           date_from (string): start of the departure window, YYYY-MM-DD; defaults to 30
@@ -117,7 +117,7 @@ class KiwiClient:
         """
         return self._get("/explore", {"from": from_, "to": to, "date_from": date_from, "date_to": date_to, "return_from": return_from, "return_to": return_to, "min_price": min_price, "max_price": max_price, "max_stops": max_stops, "adults": adults, "children": children, "infants": infants, "sort": sort, "currency": currency, "expand": expand, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
 
-    def explore_v2(self, *, from_: Optional[str] = None, to: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, return_from: Optional[str] = None, return_to: Optional[str] = None, min_price: Optional[str] = None, max_price: Optional[str] = None, max_stops: Optional[str] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, sort: Optional[str] = None, currency: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def explore_detailed(self, *, from_: Optional[str] = None, to: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, return_from: Optional[str] = None, return_to: Optional[str] = None, min_price: Optional[str] = None, max_price: Optional[str] = None, max_stops: Optional[str] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, sort: Optional[str] = None, currency: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         The cheapest flight to every destination city from a place, like kiwi.com's
         'anywhere' search, with that flight on every row: airlines, stops, duration, local
@@ -131,7 +131,7 @@ class KiwiClient:
           from_ (string): origin. A 3-letter upper-case code is an airport (else a metro
             city code such as LON), an upper-case 2-letter code a country (else a continent
             such as EU); otherwise a name of any place type, case and accent insensitive, or
-            a search id from /places-v2. Unclear or unknown values answer 400 with
+            a search id from /places-any. Unclear or unknown values answer 400 with
             candidates
           to (string): optional broad scope for the destinations: a country, subdivision,
             region or continent (code, name or search id); 'anywhere' for every destination
@@ -155,13 +155,9 @@ class KiwiClient:
             QUALITY, DURATION, DATE
           currency (string): price currency, 3-letter ISO code; min_price and max_price
             use it too
-          limit (integer): Rows in one page, 1 to 200 (default 50)
-          offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
           undefined (string)
         """
-        return self._get("/explore-v2", {"from": from_, "to": to, "date_from": date_from, "date_to": date_to, "return_from": return_from, "return_to": return_to, "min_price": min_price, "max_price": max_price, "max_stops": max_stops, "adults": adults, "children": children, "infants": infants, "sort": sort, "currency": currency, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/explore-detailed", {"from": from_, "to": to, "date_from": date_from, "date_to": date_to, "return_from": return_from, "return_to": return_to, "min_price": min_price, "max_price": max_price, "max_stops": max_stops, "adults": adults, "children": children, "infants": infants, "sort": sort, "currency": currency, undefined: undefined})
 
     def places(self, *, q: Optional[str] = None, type: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
@@ -181,7 +177,7 @@ class KiwiClient:
         """
         return self._get("/places", {"q": q, "type": type, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
 
-    def places_v2(self, *, q: Optional[str] = None, type: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def places_any(self, *, q: Optional[str] = None, type: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         Kiwi locations of every type matching a name or code, best match first; each row has
         its country and a search_id for the flight searches.
@@ -193,13 +189,9 @@ class KiwiClient:
           type (string): optional filter, one type or a comma list of city, airport,
             country, subdivision, region, continent, autonomous_territory, special,
             tourist_region. Omit for every type
-          limit (integer): Rows in one page, 1 to 1000 (default 50)
-          offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
           undefined (string)
         """
-        return self._get("/places-v2", {"q": q, "type": type, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/places-any", {"q": q, "type": type, undefined: undefined})
 
     def places_by_id(self, *, id: str, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
@@ -218,9 +210,9 @@ class KiwiClient:
 
     def revalidate(self, *, id: Optional[str] = None, currency: Optional[str] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
-        Checks one itinerary from /search, /search-v2 or /search-v3 again before booking:
-        whether the same flights are still on sale, their current total price for these
-        passengers and currency, a fresh booking link and segments, fetched_at and
+        Checks one itinerary from /search, /search-flexible or /search-multi again before
+        booking: whether the same flights are still on sale, their current total price for
+        these passengers and currency, a fresh booking link and segments, fetched_at and
         expires_at. Never cached.
 
         Each successful request uses 5 credits.
@@ -285,7 +277,7 @@ class KiwiClient:
         """
         return self._get("/search", {"from": from_, "to": to, "date": date, "return_date": return_date, "adults": adults, "children": children, "infants": infants, "cabin": cabin, "sort": sort, "currency": currency, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
 
-    def search_v2(self, *, from_: Optional[str] = None, to: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, return_from: Optional[str] = None, return_to: Optional[str] = None, min_price: Optional[str] = None, max_price: Optional[str] = None, max_stops: Optional[str] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, cabin: Optional[str] = None, sort: Optional[str] = None, currency: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def search_flexible(self, *, from_: Optional[str] = None, to: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, return_from: Optional[str] = None, return_to: Optional[str] = None, min_price: Optional[str] = None, max_price: Optional[str] = None, max_stops: Optional[str] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, cabin: Optional[str] = None, sort: Optional[str] = None, currency: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         Flight itineraries for departure (and optional return) date windows, with prices,
         segments, airlines, local and UTC times and booking links. The list holds at most
@@ -301,7 +293,7 @@ class KiwiClient:
             finds SAW), else a metro city code such as LON; an upper-case 2-letter code a
             country (else a continent such as EU); otherwise a name of any place type (city,
             airport, subdivision, country, region, continent), case and accent insensitive,
-            or a search id from /places-v2 (Airport:CRL, Country:TR). Unclear or unknown
+            or a search id from /places-any (Airport:CRL, Country:TR). Unclear or unknown
             values answer 400 with candidates
           to (string): destination, same rules as from, plus 'anywhere'
           date_from (string): start of the departure window, YYYY-MM-DD; defaults to 30
@@ -324,15 +316,11 @@ class KiwiClient:
             QUALITY, PRICE, DURATION
           currency (string): price currency, 3-letter ISO code; min_price and max_price
             use it too
-          limit (integer): Rows in one page, 1 to 200 (default 50)
-          offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
           undefined (string)
         """
-        return self._get("/search-v2", {"from": from_, "to": to, "date_from": date_from, "date_to": date_to, "return_from": return_from, "return_to": return_to, "min_price": min_price, "max_price": max_price, "max_stops": max_stops, "adults": adults, "children": children, "infants": infants, "cabin": cabin, "sort": sort, "currency": currency, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/search-flexible", {"from": from_, "to": to, "date_from": date_from, "date_to": date_to, "return_from": return_from, "return_to": return_to, "min_price": min_price, "max_price": max_price, "max_stops": max_stops, "adults": adults, "children": children, "infants": infants, "cabin": cabin, "sort": sort, "currency": currency, undefined: undefined})
 
-    def search_v3(self, *, from_: Optional[str] = None, to: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, return_from: Optional[str] = None, return_to: Optional[str] = None, departure_from: Optional[str] = None, departure_to: Optional[str] = None, arrival_from: Optional[str] = None, arrival_to: Optional[str] = None, min_price: Optional[str] = None, max_price: Optional[str] = None, max_stops: Optional[str] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, cabin: Optional[str] = None, sort: Optional[str] = None, currency: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def search_multi(self, *, from_: Optional[str] = None, to: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, return_from: Optional[str] = None, return_to: Optional[str] = None, departure_from: Optional[str] = None, departure_to: Optional[str] = None, arrival_from: Optional[str] = None, arrival_to: Optional[str] = None, min_price: Optional[str] = None, max_price: Optional[str] = None, max_stops: Optional[str] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, cabin: Optional[str] = None, sort: Optional[str] = None, currency: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         Every itinerary kiwi.com has for up to 3 origins and 3 destinations over departure
         (and return) date windows, with local departure and arrival time windows. Each
@@ -347,7 +335,7 @@ class KiwiClient:
             LON,STN). Each item: a 3-letter upper-case code is an airport (else a metro city
             code such as LON), an upper-case 2-letter code a country (else a continent);
             otherwise a name of any place type, case and accent insensitive, or a search id
-            from /places-v2 (Airport:CRL). Names containing a comma need their search id.
+            from /places-any (Airport:CRL). Names containing a comma need their search id.
             Unclear items answer 400 with candidates
           to (string): destination: one place or a comma list of up to 3, same rules, or
             'anywhere' alone
@@ -379,13 +367,9 @@ class KiwiClient:
             of: QUALITY, PRICE, DURATION
           currency (string): price currency, 3-letter ISO code; min_price and max_price
             use it too
-          limit (integer): Rows in one page, 1 to 200 (default 50)
-          offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
           undefined (string)
         """
-        return self._get("/search-v3", {"from": from_, "to": to, "date_from": date_from, "date_to": date_to, "return_from": return_from, "return_to": return_to, "departure_from": departure_from, "departure_to": departure_to, "arrival_from": arrival_from, "arrival_to": arrival_to, "min_price": min_price, "max_price": max_price, "max_stops": max_stops, "adults": adults, "children": children, "infants": infants, "cabin": cabin, "sort": sort, "currency": currency, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/search-multi", {"from": from_, "to": to, "date_from": date_from, "date_to": date_to, "return_from": return_from, "return_to": return_to, "departure_from": departure_from, "departure_to": departure_to, "arrival_from": arrival_from, "arrival_to": arrival_to, "min_price": min_price, "max_price": max_price, "max_stops": max_stops, "adults": adults, "children": children, "infants": infants, "cabin": cabin, "sort": sort, "currency": currency, undefined: undefined})
 
     def _get(self, path: str, params: Dict[str, Any]) -> Dict[str, Any]:
         query = {}

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Kiwi.com API",
-    "version": "2026-11-27",
+    "version": "2026-12-01",
     "description": "Search and compare flights on Kiwi.com — itineraries with live prices, airlines, routes and departure/arrival times, plus location and route discovery.\n\nEvery request needs an API key in the `Authorization: Bearer <key>` header. Create one at https://maviapi.com/dashboard/keys. A successful request uses one credit, unless its operation says more (`x-credits`). That price covers 200 rows (or the operation's `x-credits-rows`); a request that returns more pays it again for each further page of that many rows. The `x-maviapi-credits` response header says what a request cost. A query param an operation does not take is ignored and named in the `x-maviapi-unknown-params` response header; send the `x-maviapi-strict: 1` request header to have such a request refused with a free `400 unknown_param` instead.\n\nEndpoint reference with live examples: https://maviapi.com/apis/kiwi",
     "termsOfService": "https://maviapi.com/terms"
   },
@@ -486,7 +486,7 @@
             "name": "from",
             "in": "query",
             "required": false,
-            "description": "origin. A 3-letter upper-case code is an airport (else a metro city code such as LON), an upper-case 2-letter code a country (else a continent such as EU); otherwise a name of any place type, case and accent insensitive, or a search id from /places-v2 (Airport:CRL, Country:TR). Unclear or unknown values answer 400 with candidates.",
+            "description": "origin. A 3-letter upper-case code is an airport (else a metro city code such as LON), an upper-case 2-letter code a country (else a continent such as EU); otherwise a name of any place type, case and accent insensitive, or a search id from /places-any (Airport:CRL, Country:TR). Unclear or unknown values answer 400 with candidates.",
             "schema": {
               "type": "string",
               "default": "London"
@@ -1376,9 +1376,9 @@
         }
       }
     },
-    "/explore-v2": {
+    "/explore-detailed": {
       "get": {
-        "operationId": "exploreV2",
+        "operationId": "exploreDetailed",
         "summary": "Explore V2",
         "description": "The cheapest flight to every destination city from a place, like kiwi.com's 'anywhere' search, with that flight on every row: airlines, stops, duration, local and UTC departure and arrival, segments and booking link (and the return leg for round trips). Same filters and destination fields as /explore; at most the first 200 cities.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
@@ -1387,7 +1387,7 @@
             "name": "from",
             "in": "query",
             "required": false,
-            "description": "origin. A 3-letter upper-case code is an airport (else a metro city code such as LON), an upper-case 2-letter code a country (else a continent such as EU); otherwise a name of any place type, case and accent insensitive, or a search id from /places-v2. Unclear or unknown values answer 400 with candidates.",
+            "description": "origin. A 3-letter upper-case code is an airport (else a metro city code such as LON), an upper-case 2-letter code a country (else a continent such as EU); otherwise a name of any place type, case and accent insensitive, or a search id from /places-any. Unclear or unknown values answer 400 with candidates.",
             "schema": {
               "type": "string",
               "default": "London"
@@ -1578,35 +1578,6 @@
               "default": "eur"
             },
             "example": "eur"
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "description": "Rows in one page, 1 to 200 (default 50).",
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 200,
-              "default": 50
-            }
-          },
-          {
-            "name": "offset",
-            "in": "query",
-            "required": false,
-            "description": "Rows to skip before the page starts (default 0).",
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 0
-            }
-          },
-          {
-            "$ref": "#/components/parameters/Fields"
-          },
-          {
-            "$ref": "#/components/parameters/Cursor"
           },
           {
             "$ref": "#/components/parameters/MaxAge"
@@ -2584,29 +2555,6 @@
                     "source": {
                       "description": "Where the data was read from."
                     },
-                    "pagination": {
-                      "type": "object",
-                      "properties": {
-                        "total": {
-                          "type": "integer"
-                        },
-                        "limit": {
-                          "type": "integer"
-                        },
-                        "offset": {
-                          "type": "integer"
-                        },
-                        "count": {
-                          "type": "integer"
-                        },
-                        "has_more": {
-                          "type": "boolean"
-                        },
-                        "next_cursor": {
-                          "$ref": "#/components/schemas/NextCursor"
-                        }
-                      }
-                    },
                     "fetched_at": {
                       "$ref": "#/components/schemas/FetchedAt"
                     },
@@ -2634,9 +2582,6 @@
           },
           "403": {
             "$ref": "#/components/responses/AccountSuspended"
-          },
-          "410": {
-            "$ref": "#/components/responses/CursorExpired"
           },
           "429": {
             "$ref": "#/components/responses/RateLimited"
@@ -3035,9 +2980,9 @@
         }
       }
     },
-    "/places-v2": {
+    "/places-any": {
       "get": {
-        "operationId": "placesV2",
+        "operationId": "placesAny",
         "summary": "Places V2",
         "description": "Kiwi locations of every type matching a name or code, best match first; each row has its country and a search_id for the flight searches.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
@@ -3068,35 +3013,6 @@
                 }
               ]
             }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "description": "Rows in one page, 1 to 1000 (default 50).",
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 1000,
-              "default": 50
-            }
-          },
-          {
-            "name": "offset",
-            "in": "query",
-            "required": false,
-            "description": "Rows to skip before the page starts (default 0).",
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 0
-            }
-          },
-          {
-            "$ref": "#/components/parameters/Fields"
-          },
-          {
-            "$ref": "#/components/parameters/Cursor"
           },
           {
             "$ref": "#/components/parameters/MaxAge"
@@ -3395,29 +3311,6 @@
                     "source": {
                       "description": "Where the data was read from."
                     },
-                    "pagination": {
-                      "type": "object",
-                      "properties": {
-                        "total": {
-                          "type": "integer"
-                        },
-                        "limit": {
-                          "type": "integer"
-                        },
-                        "offset": {
-                          "type": "integer"
-                        },
-                        "count": {
-                          "type": "integer"
-                        },
-                        "has_more": {
-                          "type": "boolean"
-                        },
-                        "next_cursor": {
-                          "$ref": "#/components/schemas/NextCursor"
-                        }
-                      }
-                    },
                     "fetched_at": {
                       "$ref": "#/components/schemas/FetchedAt"
                     },
@@ -3445,9 +3338,6 @@
           },
           "403": {
             "$ref": "#/components/responses/AccountSuspended"
-          },
-          "410": {
-            "$ref": "#/components/responses/CursorExpired"
           },
           "429": {
             "$ref": "#/components/responses/RateLimited"
@@ -3734,7 +3624,7 @@
       "get": {
         "operationId": "revalidate",
         "summary": "Revalidate",
-        "description": "Checks one itinerary from /search, /search-v2 or /search-v3 again before booking: whether the same flights are still on sale, their current total price for these passengers and currency, a fresh booking link and segments, fetched_at and expires_at. Never cached.\n\nEach successful request uses 5 credits.",
+        "description": "Checks one itinerary from /search, /search-flexible or /search-multi again before booking: whether the same flights are still on sale, their current total price for these passengers and currency, a fresh booking link and segments, fetched_at and expires_at. Never cached.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -5574,9 +5464,9 @@
         }
       }
     },
-    "/search-v2": {
+    "/search-flexible": {
       "get": {
-        "operationId": "searchV2",
+        "operationId": "searchFlexible",
         "summary": "Search V2",
         "description": "Flight itineraries for departure (and optional return) date windows, with prices, segments, airlines, local and UTC times and booking links. The list holds at most cap (50) itineraries, in the order of sort; capped is true when kiwi.com had more for the search than were returned, so narrow the search (dates, places, price, stops) to see the rest.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
@@ -5585,7 +5475,7 @@
             "name": "from",
             "in": "query",
             "required": false,
-            "description": "origin. A 3-letter upper-case code is an airport, searched together with the other airports of its metro area as kiwi.com does (IST also finds SAW), else a metro city code such as LON; an upper-case 2-letter code a country (else a continent such as EU); otherwise a name of any place type (city, airport, subdivision, country, region, continent), case and accent insensitive, or a search id from /places-v2 (Airport:CRL, Country:TR). Unclear or unknown values answer 400 with candidates.",
+            "description": "origin. A 3-letter upper-case code is an airport, searched together with the other airports of its metro area as kiwi.com does (IST also finds SAW), else a metro city code such as LON; an upper-case 2-letter code a country (else a continent such as EU); otherwise a name of any place type (city, airport, subdivision, country, region, continent), case and accent insensitive, or a search id from /places-any (Airport:CRL, Country:TR). Unclear or unknown values answer 400 with candidates.",
             "schema": {
               "type": "string",
               "default": "CRL"
@@ -5791,35 +5681,6 @@
               "default": "eur"
             },
             "example": "eur"
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "description": "Rows in one page, 1 to 200 (default 50).",
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 200,
-              "default": 50
-            }
-          },
-          {
-            "name": "offset",
-            "in": "query",
-            "required": false,
-            "description": "Rows to skip before the page starts (default 0).",
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 0
-            }
-          },
-          {
-            "$ref": "#/components/parameters/Fields"
-          },
-          {
-            "$ref": "#/components/parameters/Cursor"
           },
           {
             "$ref": "#/components/parameters/MaxAge"
@@ -6567,29 +6428,6 @@
                     "source": {
                       "description": "Where the data was read from."
                     },
-                    "pagination": {
-                      "type": "object",
-                      "properties": {
-                        "total": {
-                          "type": "integer"
-                        },
-                        "limit": {
-                          "type": "integer"
-                        },
-                        "offset": {
-                          "type": "integer"
-                        },
-                        "count": {
-                          "type": "integer"
-                        },
-                        "has_more": {
-                          "type": "boolean"
-                        },
-                        "next_cursor": {
-                          "$ref": "#/components/schemas/NextCursor"
-                        }
-                      }
-                    },
                     "fetched_at": {
                       "$ref": "#/components/schemas/FetchedAt"
                     },
@@ -6618,9 +6456,6 @@
           "403": {
             "$ref": "#/components/responses/AccountSuspended"
           },
-          "410": {
-            "$ref": "#/components/responses/CursorExpired"
-          },
           "429": {
             "$ref": "#/components/responses/RateLimited"
           },
@@ -6630,9 +6465,9 @@
         }
       }
     },
-    "/search-v3": {
+    "/search-multi": {
       "get": {
-        "operationId": "searchV3",
+        "operationId": "searchMulti",
         "summary": "Search V3",
         "description": "Every itinerary kiwi.com has for up to 3 origins and 3 destinations over departure (and return) date windows, with local departure and arrival time windows. Each itinerary names the origin and destination it matched (origin, destination), its fetch time and when its quoted price expires; total_estimate counts them and total_exact says whether none of the underlying searches was cut off.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
@@ -6641,7 +6476,7 @@
             "name": "from",
             "in": "query",
             "required": false,
-            "description": "origin: one place or a comma list of up to 3 (BRU,CRL or LON,STN). Each item: a 3-letter upper-case code is an airport (else a metro city code such as LON), an upper-case 2-letter code a country (else a continent); otherwise a name of any place type, case and accent insensitive, or a search id from /places-v2 (Airport:CRL). Names containing a comma need their search id. Unclear items answer 400 with candidates.",
+            "description": "origin: one place or a comma list of up to 3 (BRU,CRL or LON,STN). Each item: a 3-letter upper-case code is an airport (else a metro city code such as LON), an upper-case 2-letter code a country (else a continent); otherwise a name of any place type, case and accent insensitive, or a search id from /places-any (Airport:CRL). Names containing a comma need their search id. Unclear items answer 400 with candidates.",
             "schema": {
               "type": "string",
               "default": "BRU,CRL"
@@ -6911,35 +6746,6 @@
               "default": "eur"
             },
             "example": "eur"
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "description": "Rows in one page, 1 to 200 (default 50).",
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 200,
-              "default": 50
-            }
-          },
-          {
-            "name": "offset",
-            "in": "query",
-            "required": false,
-            "description": "Rows to skip before the page starts (default 0).",
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "default": 0
-            }
-          },
-          {
-            "$ref": "#/components/parameters/Fields"
-          },
-          {
-            "$ref": "#/components/parameters/Cursor"
           },
           {
             "$ref": "#/components/parameters/MaxAge"
@@ -7867,29 +7673,6 @@
                     "source": {
                       "description": "Where the data was read from."
                     },
-                    "pagination": {
-                      "type": "object",
-                      "properties": {
-                        "total": {
-                          "type": "integer"
-                        },
-                        "limit": {
-                          "type": "integer"
-                        },
-                        "offset": {
-                          "type": "integer"
-                        },
-                        "count": {
-                          "type": "integer"
-                        },
-                        "has_more": {
-                          "type": "boolean"
-                        },
-                        "next_cursor": {
-                          "$ref": "#/components/schemas/NextCursor"
-                        }
-                      }
-                    },
                     "fetched_at": {
                       "$ref": "#/components/schemas/FetchedAt"
                     },
@@ -7917,9 +7700,6 @@
           },
           "403": {
             "$ref": "#/components/responses/AccountSuspended"
-          },
-          "410": {
-            "$ref": "#/components/responses/CursorExpired"
           },
           "429": {
             "$ref": "#/components/responses/RateLimited"
