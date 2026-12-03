@@ -64,9 +64,10 @@ class KiwiClient
 
     /**
      * The cheapest flight to every destination city from a place, like kiwi.com's
-     * 'anywhere' search: one row per city with price, origin and destination airports,
-     * local and UTC times and, for round trips, nights and return date. expand attaches
-     * the top 3 full itineraries for the first N cities.
+     * 'anywhere' search.
+     *
+     * One row per city, in the order of sort; the set of cities differs a little per sort.
+     * Round trips include nights and return date.
      *
      * Each successful request uses 5 credits.
      *
@@ -114,11 +115,11 @@ class KiwiClient
     }
 
     /**
-     * The cheapest flight to every destination city from a place, like kiwi.com's
-     * 'anywhere' search, with that flight on every row: airlines, stops, duration, local
-     * and UTC departure and arrival, segments and booking link (and the return leg for
-     * round trips). Same filters and destination fields as /explore; at most the first 200
-     * cities.
+     * The cheapest flight to every destination city from a place, with that flight's
+     * details on every row.
+     *
+     * Same filters and destination fields as /explore. At most the first 200 cities. Round
+     * trips include the return leg.
      *
      * Each successful request uses 5 credits.
      *
@@ -221,10 +222,10 @@ class KiwiClient
     }
 
     /**
-     * Checks one itinerary from /search, /search-flexible or /search-multi again before
-     * booking: whether the same flights are still on sale, their current total price for
-     * these passengers and currency, a fresh booking link and segments, fetched_at and
-     * expires_at. Never cached.
+     * Checks one itinerary from a search again before booking: still on sale, current
+     * total price and a fresh booking link.
+     *
+     * Never cached. Returns fetched_at and expires_at for the new quote.
      *
      * Each successful request uses 5 credits.
      *
@@ -303,9 +304,10 @@ class KiwiClient
 
     /**
      * Flight itineraries for departure (and optional return) date windows, with prices,
-     * segments, airlines, local and UTC times and booking links. The list holds at most
-     * cap (50) itineraries, in the order of sort; capped is true when kiwi.com had more
-     * for the search than were returned, so narrow the search (dates, places, price,
+     * airlines and booking links.
+     *
+     * At most cap (50) itineraries, in the order of sort. capped is true when kiwi.com had
+     * more for the search than were returned, so narrow the search (dates, places, price,
      * stops) to see the rest.
      *
      * Each successful request uses 5 credits.
@@ -350,10 +352,11 @@ class KiwiClient
 
     /**
      * Every itinerary kiwi.com has for up to 3 origins and 3 destinations over departure
-     * (and return) date windows, with local departure and arrival time windows. Each
-     * itinerary names the origin and destination it matched (origin, destination), its
-     * fetch time and when its quoted price expires; total_estimate counts them and
-     * total_exact says whether none of the underlying searches was cut off.
+     * (and return) date windows.
+     *
+     * Each itinerary names the origin and destination it matched, its fetch time and when
+     * its quoted price expires. total_estimate counts them and total_exact says whether
+     * none of the underlying searches was cut off.
      *
      * Each successful request uses 5 credits.
      *

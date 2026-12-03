@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Kiwi.com API",
-    "version": "2026-12-01",
+    "version": "2026-12-02",
     "description": "Search and compare flights on Kiwi.com — itineraries with live prices, airlines, routes and departure/arrival times, plus location and route discovery.\n\nEvery request needs an API key in the `Authorization: Bearer <key>` header. Create one at https://maviapi.com/dashboard/keys. A successful request uses one credit, unless its operation says more (`x-credits`). That price covers 200 rows (or the operation's `x-credits-rows`); a request that returns more pays it again for each further page of that many rows. The `x-maviapi-credits` response header says what a request cost. A query param an operation does not take is ignored and named in the `x-maviapi-unknown-params` response header; send the `x-maviapi-strict: 1` request header to have such a request refused with a free `400 unknown_param` instead.\n\nEndpoint reference with live examples: https://maviapi.com/apis/kiwi",
     "termsOfService": "https://maviapi.com/terms"
   },
@@ -479,7 +479,7 @@
       "get": {
         "operationId": "explore",
         "summary": "Explore",
-        "description": "The cheapest flight to every destination city from a place, like kiwi.com's 'anywhere' search: one row per city with price, origin and destination airports, local and UTC times and, for round trips, nights and return date. expand attaches the top 3 full itineraries for the first N cities.\n\nEach successful request uses 5 credits.",
+        "description": "The cheapest flight to every destination city from a place, like kiwi.com's 'anywhere' search.\n\nOne row per city, in the order of sort; the set of cities differs a little per sort. Round trips include nights and return date.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -1380,7 +1380,7 @@
       "get": {
         "operationId": "exploreDetailed",
         "summary": "Explore V2",
-        "description": "The cheapest flight to every destination city from a place, like kiwi.com's 'anywhere' search, with that flight on every row: airlines, stops, duration, local and UTC departure and arrival, segments and booking link (and the return leg for round trips). Same filters and destination fields as /explore; at most the first 200 cities.\n\nEach successful request uses 5 credits.",
+        "description": "The cheapest flight to every destination city from a place, with that flight's details on every row.\n\nSame filters and destination fields as /explore. At most the first 200 cities. Round trips include the return leg.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -3624,7 +3624,7 @@
       "get": {
         "operationId": "revalidate",
         "summary": "Revalidate",
-        "description": "Checks one itinerary from /search, /search-flexible or /search-multi again before booking: whether the same flights are still on sale, their current total price for these passengers and currency, a fresh booking link and segments, fetched_at and expires_at. Never cached.\n\nEach successful request uses 5 credits.",
+        "description": "Checks one itinerary from a search again before booking: still on sale, current total price and a fresh booking link.\n\nNever cached. Returns fetched_at and expires_at for the new quote.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -5468,7 +5468,7 @@
       "get": {
         "operationId": "searchFlexible",
         "summary": "Search V2",
-        "description": "Flight itineraries for departure (and optional return) date windows, with prices, segments, airlines, local and UTC times and booking links. The list holds at most cap (50) itineraries, in the order of sort; capped is true when kiwi.com had more for the search than were returned, so narrow the search (dates, places, price, stops) to see the rest.\n\nEach successful request uses 5 credits.",
+        "description": "Flight itineraries for departure (and optional return) date windows, with prices, airlines and booking links.\n\nAt most cap (50) itineraries, in the order of sort. capped is true when kiwi.com had more for the search than were returned, so narrow the search (dates, places, price, stops) to see the rest.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -6469,7 +6469,7 @@
       "get": {
         "operationId": "searchMulti",
         "summary": "Search V3",
-        "description": "Every itinerary kiwi.com has for up to 3 origins and 3 destinations over departure (and return) date windows, with local departure and arrival time windows. Each itinerary names the origin and destination it matched (origin, destination), its fetch time and when its quoted price expires; total_estimate counts them and total_exact says whether none of the underlying searches was cut off.\n\nEach successful request uses 5 credits.",
+        "description": "Every itinerary kiwi.com has for up to 3 origins and 3 destinations over departure (and return) date windows.\n\nEach itinerary names the origin and destination it matched, its fetch time and when its quoted price expires. total_estimate counts them and total_exact says whether none of the underlying searches was cut off.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {

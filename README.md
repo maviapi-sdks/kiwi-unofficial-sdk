@@ -153,16 +153,16 @@ Console.WriteLine(result);
 | Endpoint | What it returns | Credits per call |
 |---|---|---|
 | [`GET /airports-near`](#get-airports-near) | Airports within a radius of a point, nearest first, with distance, city, country, time zone and Kiwi popularity. | 5 |
-| [`GET /explore`](#get-explore) | The cheapest flight to every destination city from a place, like kiwi.com's 'anywhere' search: one row per city with price, origin and destination airports, local and UTC times and, for round trips, nights and return date. | 5 |
-| [`GET /explore-detailed`](#get-explore-detailed) | The cheapest flight to every destination city from a place, like kiwi.com's 'anywhere' search, with that flight on every row: airlines, stops, duration, local and UTC departure and arrival, segments and booking link (and the return leg for round trips). | 5 |
+| [`GET /explore`](#get-explore) | The cheapest flight to every destination city from a place, like kiwi.com's 'anywhere' search. | 5 |
+| [`GET /explore-detailed`](#get-explore-detailed) | The cheapest flight to every destination city from a place, with that flight's details on every row. | 5 |
 | [`GET /places`](#get-places) | Kiwi locations of one type matching a name or IATA code, best match first. | 5 |
 | [`GET /places-any`](#get-places-any) | Kiwi locations of every type matching a name or code, best match first; each row has its country and a search_id for the flight searches. | 5 |
 | [`GET /places/{id}`](#get-placesid) | One Kiwi location by id or code: name, type, codes, city, country, region, continent, time zone, population and coordinates. | 5 |
-| [`GET /revalidate`](#get-revalidate) | Checks one itinerary from /search, /search-flexible or /search-multi again before booking: whether the same flights are still on sale, their current total price for these passengers and currency, a fresh booking link and segments, fetched_at and expires_at. | 5 |
+| [`GET /revalidate`](#get-revalidate) | Checks one itinerary from a search again before booking: still on sale, current total price and a fresh booking link. | 5 |
 | [`GET /routes`](#get-routes) | Published city-pair routes (cheap-flights pages) from one of Kiwi's route sitemaps, in sitemap order. | 5 |
 | [`GET /search`](#get-search) | Flight itineraries for one departure day (and optional return day): prices, airlines, segments, local and UTC times and booking links, as kiwi.com ranks them (at most 25 per search). | 5 |
-| [`GET /search-flexible`](#get-search-flexible) | Flight itineraries for departure (and optional return) date windows, with prices, segments, airlines, local and UTC times and booking links. | 5 |
-| [`GET /search-multi`](#get-search-multi) | Every itinerary kiwi.com has for up to 3 origins and 3 destinations over departure (and return) date windows, with local departure and arrival time windows. | 5 |
+| [`GET /search-flexible`](#get-search-flexible) | Flight itineraries for departure (and optional return) date windows, with prices, airlines and booking links. | 5 |
+| [`GET /search-multi`](#get-search-multi) | Every itinerary kiwi.com has for up to 3 origins and 3 destinations over departure (and return) date windows. | 5 |
 
 Try each one in the browser on the [Kiwi.com API page](https://maviapi.com/apis/kiwi?utm_source=github&utm_medium=readme&utm_campaign=sdk-kiwi).
 
@@ -186,7 +186,7 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 
 ## Endpoint reference
 
-Base URL: `https://api.maviapi.com/v1/sites/kiwi`. API version 2026-12-01. The same contract is in [`openapi.json`](openapi.json).
+Base URL: `https://api.maviapi.com/v1/sites/kiwi`. API version 2026-12-02. The same contract is in [`openapi.json`](openapi.json).
 
 ### `GET /airports-near`
 
@@ -276,7 +276,9 @@ Parameters:
 
 ### `GET /explore`
 
-The cheapest flight to every destination city from a place, like kiwi.com's 'anywhere' search: one row per city with price, origin and destination airports, local and UTC times and, for round trips, nights and return date. expand attaches the top 3 full itineraries for the first N cities.
+The cheapest flight to every destination city from a place, like kiwi.com's 'anywhere' search.
+
+One row per city, in the order of sort; the set of cities differs a little per sort. Round trips include nights and return date.
 
 Each successful request uses 5 credits.
 
@@ -428,7 +430,9 @@ Parameters:
 
 ### `GET /explore-detailed`
 
-The cheapest flight to every destination city from a place, like kiwi.com's 'anywhere' search, with that flight on every row: airlines, stops, duration, local and UTC departure and arrival, segments and booking link (and the return leg for round trips). Same filters and destination fields as /explore; at most the first 200 cities.
+The cheapest flight to every destination city from a place, with that flight's details on every row.
+
+Same filters and destination fields as /explore. At most the first 200 cities. Round trips include the return leg.
 
 Each successful request uses 5 credits.
 
@@ -836,7 +840,9 @@ Parameters:
 
 ### `GET /revalidate`
 
-Checks one itinerary from /search, /search-flexible or /search-multi again before booking: whether the same flights are still on sale, their current total price for these passengers and currency, a fresh booking link and segments, fetched_at and expires_at. Never cached.
+Checks one itinerary from a search again before booking: still on sale, current total price and a fresh booking link.
+
+Never cached. Returns fetched_at and expires_at for the new quote.
 
 Each successful request uses 5 credits.
 
@@ -1169,7 +1175,9 @@ Parameters:
 
 ### `GET /search-flexible`
 
-Flight itineraries for departure (and optional return) date windows, with prices, segments, airlines, local and UTC times and booking links. The list holds at most cap (50) itineraries, in the order of sort; capped is true when kiwi.com had more for the search than were returned, so narrow the search (dates, places, price, stops) to see the rest.
+Flight itineraries for departure (and optional return) date windows, with prices, airlines and booking links.
+
+At most cap (50) itineraries, in the order of sort. capped is true when kiwi.com had more for the search than were returned, so narrow the search (dates, places, price, stops) to see the rest.
 
 Each successful request uses 5 credits.
 
@@ -1335,7 +1343,9 @@ Parameters:
 
 ### `GET /search-multi`
 
-Every itinerary kiwi.com has for up to 3 origins and 3 destinations over departure (and return) date windows, with local departure and arrival time windows. Each itinerary names the origin and destination it matched (origin, destination), its fetch time and when its quoted price expires; total_estimate counts them and total_exact says whether none of the underlying searches was cut off.
+Every itinerary kiwi.com has for up to 3 origins and 3 destinations over departure (and return) date windows.
+
+Each itinerary names the origin and destination it matched, its fetch time and when its quoted price expires. total_estimate counts them and total_exact says whether none of the underlying searches was cut off.
 
 Each successful request uses 5 credits.
 
