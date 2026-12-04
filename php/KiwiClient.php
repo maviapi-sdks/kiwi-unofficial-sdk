@@ -51,15 +51,23 @@ class KiwiClient
      *     from (small airfields, military fields). One of: false, true
      *   $limit (integer): Rows in one page, 1 to 50 (default 50)
      *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function airportsNear(?float $lat = null, ?float $lon = null, ?float $radius_km = null, ?string $include_inactive = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function airportsNear(?float $lat = null, ?float $lon = null, ?float $radius_km = null, ?string $include_inactive = null, ?int $limit = null, ?int $offset = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/airports-near', ['lat' => $lat, 'lon' => $lon, 'radius_km' => $radius_km, 'include_inactive' => $include_inactive, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/airports-near', ['lat' => $lat, 'lon' => $lon, 'radius_km' => $radius_km, 'include_inactive' => $include_inactive, 'limit' => $limit, 'offset' => $offset, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**
@@ -103,15 +111,23 @@ class KiwiClient
      *     link) to the destinations ranked 1 to N; 0 = none
      *   $limit (integer): Rows in one page, 1 to 1000 (default 50)
      *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function explore(?string $from = null, ?string $to = null, ?string $date_from = null, ?string $date_to = null, ?string $return_from = null, ?string $return_to = null, ?string $min_price = null, ?string $max_price = null, ?string $max_stops = null, ?int $adults = null, ?int $children = null, ?int $infants = null, ?string $sort = null, ?string $currency = null, ?int $expand = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function explore(?string $from = null, ?string $to = null, ?string $date_from = null, ?string $date_to = null, ?string $return_from = null, ?string $return_to = null, ?string $min_price = null, ?string $max_price = null, ?string $max_stops = null, ?int $adults = null, ?int $children = null, ?int $infants = null, ?string $sort = null, ?string $currency = null, ?int $expand = null, ?int $limit = null, ?int $offset = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/explore', ['from' => $from, 'to' => $to, 'date_from' => $date_from, 'date_to' => $date_to, 'return_from' => $return_from, 'return_to' => $return_to, 'min_price' => $min_price, 'max_price' => $max_price, 'max_stops' => $max_stops, 'adults' => $adults, 'children' => $children, 'infants' => $infants, 'sort' => $sort, 'currency' => $currency, 'expand' => $expand, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/explore', ['from' => $from, 'to' => $to, 'date_from' => $date_from, 'date_to' => $date_to, 'return_from' => $return_from, 'return_to' => $return_to, 'min_price' => $min_price, 'max_price' => $max_price, 'max_stops' => $max_stops, 'adults' => $adults, 'children' => $children, 'infants' => $infants, 'sort' => $sort, 'currency' => $currency, 'expand' => $expand, 'limit' => $limit, 'offset' => $offset, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**
@@ -151,13 +167,15 @@ class KiwiClient
      *     QUALITY, DURATION, DATE
      *   $currency (string): price currency, 3-letter ISO code; min_price and max_price
      *     use it too
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function exploreDetailed(?string $from = null, ?string $to = null, ?string $date_from = null, ?string $date_to = null, ?string $return_from = null, ?string $return_to = null, ?string $min_price = null, ?string $max_price = null, ?string $max_stops = null, ?int $adults = null, ?int $children = null, ?int $infants = null, ?string $sort = null, ?string $currency = null, ?string $undefined = null): array
+    public function exploreDetailed(?string $from = null, ?string $to = null, ?string $date_from = null, ?string $date_to = null, ?string $return_from = null, ?string $return_to = null, ?string $min_price = null, ?string $max_price = null, ?string $max_stops = null, ?int $adults = null, ?int $children = null, ?int $infants = null, ?string $sort = null, ?string $currency = null, ?int $max_age = null): array
     {
-        return $this->get('/explore-detailed', ['from' => $from, 'to' => $to, 'date_from' => $date_from, 'date_to' => $date_to, 'return_from' => $return_from, 'return_to' => $return_to, 'min_price' => $min_price, 'max_price' => $max_price, 'max_stops' => $max_stops, 'adults' => $adults, 'children' => $children, 'infants' => $infants, 'sort' => $sort, 'currency' => $currency, undefined => $undefined]);
+        return $this->get('/explore-detailed', ['from' => $from, 'to' => $to, 'date_from' => $date_from, 'date_to' => $date_to, 'return_from' => $return_from, 'return_to' => $return_to, 'min_price' => $min_price, 'max_price' => $max_price, 'max_stops' => $max_stops, 'adults' => $adults, 'children' => $children, 'infants' => $infants, 'sort' => $sort, 'currency' => $currency, 'max_age' => $max_age]);
     }
 
     /**
@@ -171,15 +189,23 @@ class KiwiClient
      *     subdivision. One of: city, airport, country, region, subdivision
      *   $limit (integer): Rows in one page, 1 to 200 (default 50)
      *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function places(?string $q = null, ?string $type = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function places(?string $q = null, ?string $type = null, ?int $limit = null, ?int $offset = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/places', ['q' => $q, 'type' => $type, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/places', ['q' => $q, 'type' => $type, 'limit' => $limit, 'offset' => $offset, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**
@@ -193,13 +219,15 @@ class KiwiClient
      *   $type (string): optional filter, one type or a comma list of city, airport,
      *     country, subdivision, region, continent, autonomous_territory, special,
      *     tourist_region. Omit for every type
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function placesAny(?string $q = null, ?string $type = null, ?string $undefined = null): array
+    public function placesAny(?string $q = null, ?string $type = null, ?int $max_age = null): array
     {
-        return $this->get('/places-any', ['q' => $q, 'type' => $type, undefined => $undefined]);
+        return $this->get('/places-any', ['q' => $q, 'type' => $type, 'max_age' => $max_age]);
     }
 
     /**
@@ -212,13 +240,15 @@ class KiwiClient
      *   $id (string, required): a Kiwi location id: an airport code (CRL), a city id
      *     (london_gb), a country code (GB), a subdivision (FL_US), a continent (europe),
      *     or a search id (Airport:CRL, City:london_gb)
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function placesById(string $id, ?string $undefined = null): array
+    public function placesById(string $id, ?int $max_age = null): array
     {
-        return $this->get('/places/{id}', ['id' => $id, undefined => $undefined]);
+        return $this->get('/places/{id}', ['id' => $id, 'max_age' => $max_age]);
     }
 
     /**
@@ -236,13 +266,15 @@ class KiwiClient
      *   $adults (integer): adult passengers (1-9)
      *   $children (integer): child passengers (0-8)
      *   $infants (integer): infant passengers, at most one per adult
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function revalidate(?string $id = null, ?string $currency = null, ?int $adults = null, ?int $children = null, ?int $infants = null, ?string $undefined = null): array
+    public function revalidate(?string $id = null, ?string $currency = null, ?int $adults = null, ?int $children = null, ?int $infants = null, ?int $max_age = null): array
     {
-        return $this->get('/revalidate', ['id' => $id, 'currency' => $currency, 'adults' => $adults, 'children' => $children, 'infants' => $infants, undefined => $undefined]);
+        return $this->get('/revalidate', ['id' => $id, 'currency' => $currency, 'adults' => $adults, 'children' => $children, 'infants' => $infants, 'max_age' => $max_age]);
     }
 
     /**
@@ -256,15 +288,23 @@ class KiwiClient
      *     routes per file across many files
      *   $limit (integer): Rows in one page, 1 to 200 (default 50)
      *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function routes(?int $page = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function routes(?int $page = null, ?int $limit = null, ?int $offset = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/routes', ['page' => $page, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/routes', ['page' => $page, 'limit' => $limit, 'offset' => $offset, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**
@@ -291,15 +331,23 @@ class KiwiClient
      *   $currency (string): price currency (ISO code)
      *   $limit (integer): Rows in one page, 1 to 200 (default 50)
      *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function search(?string $from = null, ?string $to = null, ?string $date = null, ?string $return_date = null, ?int $adults = null, ?int $children = null, ?int $infants = null, ?string $cabin = null, ?string $sort = null, ?string $currency = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function search(?string $from = null, ?string $to = null, ?string $date = null, ?string $return_date = null, ?int $adults = null, ?int $children = null, ?int $infants = null, ?string $cabin = null, ?string $sort = null, ?string $currency = null, ?int $limit = null, ?int $offset = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/search', ['from' => $from, 'to' => $to, 'date' => $date, 'return_date' => $return_date, 'adults' => $adults, 'children' => $children, 'infants' => $infants, 'cabin' => $cabin, 'sort' => $sort, 'currency' => $currency, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/search', ['from' => $from, 'to' => $to, 'date' => $date, 'return_date' => $return_date, 'adults' => $adults, 'children' => $children, 'infants' => $infants, 'cabin' => $cabin, 'sort' => $sort, 'currency' => $currency, 'limit' => $limit, 'offset' => $offset, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**
@@ -341,13 +389,15 @@ class KiwiClient
      *     QUALITY, PRICE, DURATION
      *   $currency (string): price currency, 3-letter ISO code; min_price and max_price
      *     use it too
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function searchFlexible(?string $from = null, ?string $to = null, ?string $date_from = null, ?string $date_to = null, ?string $return_from = null, ?string $return_to = null, ?string $min_price = null, ?string $max_price = null, ?string $max_stops = null, ?int $adults = null, ?int $children = null, ?int $infants = null, ?string $cabin = null, ?string $sort = null, ?string $currency = null, ?string $undefined = null): array
+    public function searchFlexible(?string $from = null, ?string $to = null, ?string $date_from = null, ?string $date_to = null, ?string $return_from = null, ?string $return_to = null, ?string $min_price = null, ?string $max_price = null, ?string $max_stops = null, ?int $adults = null, ?int $children = null, ?int $infants = null, ?string $cabin = null, ?string $sort = null, ?string $currency = null, ?int $max_age = null): array
     {
-        return $this->get('/search-flexible', ['from' => $from, 'to' => $to, 'date_from' => $date_from, 'date_to' => $date_to, 'return_from' => $return_from, 'return_to' => $return_to, 'min_price' => $min_price, 'max_price' => $max_price, 'max_stops' => $max_stops, 'adults' => $adults, 'children' => $children, 'infants' => $infants, 'cabin' => $cabin, 'sort' => $sort, 'currency' => $currency, undefined => $undefined]);
+        return $this->get('/search-flexible', ['from' => $from, 'to' => $to, 'date_from' => $date_from, 'date_to' => $date_to, 'return_from' => $return_from, 'return_to' => $return_to, 'min_price' => $min_price, 'max_price' => $max_price, 'max_stops' => $max_stops, 'adults' => $adults, 'children' => $children, 'infants' => $infants, 'cabin' => $cabin, 'sort' => $sort, 'currency' => $currency, 'max_age' => $max_age]);
     }
 
     /**
@@ -397,13 +447,15 @@ class KiwiClient
      *     of: QUALITY, PRICE, DURATION
      *   $currency (string): price currency, 3-letter ISO code; min_price and max_price
      *     use it too
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function searchMulti(?string $from = null, ?string $to = null, ?string $date_from = null, ?string $date_to = null, ?string $return_from = null, ?string $return_to = null, ?string $departure_from = null, ?string $departure_to = null, ?string $arrival_from = null, ?string $arrival_to = null, ?string $min_price = null, ?string $max_price = null, ?string $max_stops = null, ?int $adults = null, ?int $children = null, ?int $infants = null, ?string $cabin = null, ?string $sort = null, ?string $currency = null, ?string $undefined = null): array
+    public function searchMulti(?string $from = null, ?string $to = null, ?string $date_from = null, ?string $date_to = null, ?string $return_from = null, ?string $return_to = null, ?string $departure_from = null, ?string $departure_to = null, ?string $arrival_from = null, ?string $arrival_to = null, ?string $min_price = null, ?string $max_price = null, ?string $max_stops = null, ?int $adults = null, ?int $children = null, ?int $infants = null, ?string $cabin = null, ?string $sort = null, ?string $currency = null, ?int $max_age = null): array
     {
-        return $this->get('/search-multi', ['from' => $from, 'to' => $to, 'date_from' => $date_from, 'date_to' => $date_to, 'return_from' => $return_from, 'return_to' => $return_to, 'departure_from' => $departure_from, 'departure_to' => $departure_to, 'arrival_from' => $arrival_from, 'arrival_to' => $arrival_to, 'min_price' => $min_price, 'max_price' => $max_price, 'max_stops' => $max_stops, 'adults' => $adults, 'children' => $children, 'infants' => $infants, 'cabin' => $cabin, 'sort' => $sort, 'currency' => $currency, undefined => $undefined]);
+        return $this->get('/search-multi', ['from' => $from, 'to' => $to, 'date_from' => $date_from, 'date_to' => $date_to, 'return_from' => $return_from, 'return_to' => $return_to, 'departure_from' => $departure_from, 'departure_to' => $departure_to, 'arrival_from' => $arrival_from, 'arrival_to' => $arrival_to, 'min_price' => $min_price, 'max_price' => $max_price, 'max_stops' => $max_stops, 'adults' => $adults, 'children' => $children, 'infants' => $infants, 'cabin' => $cabin, 'sort' => $sort, 'currency' => $currency, 'max_age' => $max_age]);
     }
 
     /**

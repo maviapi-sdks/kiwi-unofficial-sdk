@@ -49,7 +49,7 @@ class KiwiClient:
         self.base_url = root.rstrip("/") + "/v1/sites/kiwi"
         self.timeout = timeout
 
-    def airports_near(self, *, lat: Optional[float] = None, lon: Optional[float] = None, radius_km: Optional[float] = None, include_inactive: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def airports_near(self, *, lat: Optional[float] = None, lon: Optional[float] = None, radius_km: Optional[float] = None, include_inactive: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Airports within a radius of a point, nearest first, with distance, city, country,
         time zone and Kiwi popularity.
@@ -64,13 +64,21 @@ class KiwiClient:
             from (small airfields, military fields). One of: false, true
           limit (integer): Rows in one page, 1 to 50 (default 50)
           offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/airports-near", {"lat": lat, "lon": lon, "radius_km": radius_km, "include_inactive": include_inactive, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/airports-near", {"lat": lat, "lon": lon, "radius_km": radius_km, "include_inactive": include_inactive, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
-    def explore(self, *, from_: Optional[str] = None, to: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, return_from: Optional[str] = None, return_to: Optional[str] = None, min_price: Optional[str] = None, max_price: Optional[str] = None, max_stops: Optional[str] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, sort: Optional[str] = None, currency: Optional[str] = None, expand: Optional[int] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def explore(self, *, from_: Optional[str] = None, to: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, return_from: Optional[str] = None, return_to: Optional[str] = None, min_price: Optional[str] = None, max_price: Optional[str] = None, max_stops: Optional[str] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, sort: Optional[str] = None, currency: Optional[str] = None, expand: Optional[int] = None, limit: Optional[int] = None, offset: Optional[int] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         The cheapest flight to every destination city from a place, like kiwi.com's
         'anywhere' search.
@@ -112,13 +120,21 @@ class KiwiClient:
             link) to the destinations ranked 1 to N; 0 = none
           limit (integer): Rows in one page, 1 to 1000 (default 50)
           offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/explore", {"from": from_, "to": to, "date_from": date_from, "date_to": date_to, "return_from": return_from, "return_to": return_to, "min_price": min_price, "max_price": max_price, "max_stops": max_stops, "adults": adults, "children": children, "infants": infants, "sort": sort, "currency": currency, "expand": expand, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/explore", {"from": from_, "to": to, "date_from": date_from, "date_to": date_to, "return_from": return_from, "return_to": return_to, "min_price": min_price, "max_price": max_price, "max_stops": max_stops, "adults": adults, "children": children, "infants": infants, "sort": sort, "currency": currency, "expand": expand, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
-    def explore_detailed(self, *, from_: Optional[str] = None, to: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, return_from: Optional[str] = None, return_to: Optional[str] = None, min_price: Optional[str] = None, max_price: Optional[str] = None, max_stops: Optional[str] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, sort: Optional[str] = None, currency: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def explore_detailed(self, *, from_: Optional[str] = None, to: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, return_from: Optional[str] = None, return_to: Optional[str] = None, min_price: Optional[str] = None, max_price: Optional[str] = None, max_stops: Optional[str] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, sort: Optional[str] = None, currency: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         The cheapest flight to every destination city from a place, with that flight's
         details on every row.
@@ -156,11 +172,13 @@ class KiwiClient:
             QUALITY, DURATION, DATE
           currency (string): price currency, 3-letter ISO code; min_price and max_price
             use it too
-          undefined (string)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/explore-detailed", {"from": from_, "to": to, "date_from": date_from, "date_to": date_to, "return_from": return_from, "return_to": return_to, "min_price": min_price, "max_price": max_price, "max_stops": max_stops, "adults": adults, "children": children, "infants": infants, "sort": sort, "currency": currency, undefined: undefined})
+        return self._get("/explore-detailed", {"from": from_, "to": to, "date_from": date_from, "date_to": date_to, "return_from": return_from, "return_to": return_to, "min_price": min_price, "max_price": max_price, "max_stops": max_stops, "adults": adults, "children": children, "infants": infants, "sort": sort, "currency": currency, "max_age": max_age})
 
-    def places(self, *, q: Optional[str] = None, type: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def places(self, *, q: Optional[str] = None, type: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Kiwi locations of one type matching a name or IATA code, best match first.
 
@@ -172,13 +190,21 @@ class KiwiClient:
             subdivision. One of: city, airport, country, region, subdivision
           limit (integer): Rows in one page, 1 to 200 (default 50)
           offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/places", {"q": q, "type": type, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/places", {"q": q, "type": type, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
-    def places_any(self, *, q: Optional[str] = None, type: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def places_any(self, *, q: Optional[str] = None, type: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Kiwi locations of every type matching a name or code, best match first; each row has
         its country and a search_id for the flight searches.
@@ -190,11 +216,13 @@ class KiwiClient:
           type (string): optional filter, one type or a comma list of city, airport,
             country, subdivision, region, continent, autonomous_territory, special,
             tourist_region. Omit for every type
-          undefined (string)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/places-any", {"q": q, "type": type, undefined: undefined})
+        return self._get("/places-any", {"q": q, "type": type, "max_age": max_age})
 
-    def places_by_id(self, *, id: str, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def places_by_id(self, *, id: str, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         One Kiwi location by id or code: name, type, codes, city, country, region,
         continent, time zone, population and coordinates.
@@ -205,11 +233,13 @@ class KiwiClient:
           id (string, required): a Kiwi location id: an airport code (CRL), a city id
             (london_gb), a country code (GB), a subdivision (FL_US), a continent (europe),
             or a search id (Airport:CRL, City:london_gb)
-          undefined (string)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/places/{id}", {"id": id, undefined: undefined})
+        return self._get("/places/{id}", {"id": id, "max_age": max_age})
 
-    def revalidate(self, *, id: Optional[str] = None, currency: Optional[str] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def revalidate(self, *, id: Optional[str] = None, currency: Optional[str] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Checks one itinerary from a search again before booking: still on sale, current
         total price and a fresh booking link.
@@ -225,11 +255,13 @@ class KiwiClient:
           adults (integer): adult passengers (1-9)
           children (integer): child passengers (0-8)
           infants (integer): infant passengers, at most one per adult
-          undefined (string)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/revalidate", {"id": id, "currency": currency, "adults": adults, "children": children, "infants": infants, undefined: undefined})
+        return self._get("/revalidate", {"id": id, "currency": currency, "adults": adults, "children": children, "infants": infants, "max_age": max_age})
 
-    def routes(self, *, page: Optional[int] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def routes(self, *, page: Optional[int] = None, limit: Optional[int] = None, offset: Optional[int] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Published city-pair routes (cheap-flights pages) from one of Kiwi's route sitemaps,
         in sitemap order.
@@ -241,13 +273,21 @@ class KiwiClient:
             routes per file across many files
           limit (integer): Rows in one page, 1 to 200 (default 50)
           offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/routes", {"page": page, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/routes", {"page": page, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
-    def search(self, *, from_: Optional[str] = None, to: Optional[str] = None, date: Optional[str] = None, return_date: Optional[str] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, cabin: Optional[str] = None, sort: Optional[str] = None, currency: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def search(self, *, from_: Optional[str] = None, to: Optional[str] = None, date: Optional[str] = None, return_date: Optional[str] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, cabin: Optional[str] = None, sort: Optional[str] = None, currency: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Flight itineraries for one departure day (and optional return day): prices,
         airlines, segments, local and UTC times and booking links, as kiwi.com ranks them
@@ -272,13 +312,21 @@ class KiwiClient:
           currency (string): price currency (ISO code)
           limit (integer): Rows in one page, 1 to 200 (default 50)
           offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/search", {"from": from_, "to": to, "date": date, "return_date": return_date, "adults": adults, "children": children, "infants": infants, "cabin": cabin, "sort": sort, "currency": currency, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/search", {"from": from_, "to": to, "date": date, "return_date": return_date, "adults": adults, "children": children, "infants": infants, "cabin": cabin, "sort": sort, "currency": currency, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
-    def search_flexible(self, *, from_: Optional[str] = None, to: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, return_from: Optional[str] = None, return_to: Optional[str] = None, min_price: Optional[str] = None, max_price: Optional[str] = None, max_stops: Optional[str] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, cabin: Optional[str] = None, sort: Optional[str] = None, currency: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def search_flexible(self, *, from_: Optional[str] = None, to: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, return_from: Optional[str] = None, return_to: Optional[str] = None, min_price: Optional[str] = None, max_price: Optional[str] = None, max_stops: Optional[str] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, cabin: Optional[str] = None, sort: Optional[str] = None, currency: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Flight itineraries for departure (and optional return) date windows, with prices,
         airlines and booking links.
@@ -318,11 +366,13 @@ class KiwiClient:
             QUALITY, PRICE, DURATION
           currency (string): price currency, 3-letter ISO code; min_price and max_price
             use it too
-          undefined (string)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/search-flexible", {"from": from_, "to": to, "date_from": date_from, "date_to": date_to, "return_from": return_from, "return_to": return_to, "min_price": min_price, "max_price": max_price, "max_stops": max_stops, "adults": adults, "children": children, "infants": infants, "cabin": cabin, "sort": sort, "currency": currency, undefined: undefined})
+        return self._get("/search-flexible", {"from": from_, "to": to, "date_from": date_from, "date_to": date_to, "return_from": return_from, "return_to": return_to, "min_price": min_price, "max_price": max_price, "max_stops": max_stops, "adults": adults, "children": children, "infants": infants, "cabin": cabin, "sort": sort, "currency": currency, "max_age": max_age})
 
-    def search_multi(self, *, from_: Optional[str] = None, to: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, return_from: Optional[str] = None, return_to: Optional[str] = None, departure_from: Optional[str] = None, departure_to: Optional[str] = None, arrival_from: Optional[str] = None, arrival_to: Optional[str] = None, min_price: Optional[str] = None, max_price: Optional[str] = None, max_stops: Optional[str] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, cabin: Optional[str] = None, sort: Optional[str] = None, currency: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def search_multi(self, *, from_: Optional[str] = None, to: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, return_from: Optional[str] = None, return_to: Optional[str] = None, departure_from: Optional[str] = None, departure_to: Optional[str] = None, arrival_from: Optional[str] = None, arrival_to: Optional[str] = None, min_price: Optional[str] = None, max_price: Optional[str] = None, max_stops: Optional[str] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, cabin: Optional[str] = None, sort: Optional[str] = None, currency: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Every itinerary kiwi.com has for up to 3 origins and 3 destinations over departure
         (and return) date windows.
@@ -370,9 +420,11 @@ class KiwiClient:
             of: QUALITY, PRICE, DURATION
           currency (string): price currency, 3-letter ISO code; min_price and max_price
             use it too
-          undefined (string)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/search-multi", {"from": from_, "to": to, "date_from": date_from, "date_to": date_to, "return_from": return_from, "return_to": return_to, "departure_from": departure_from, "departure_to": departure_to, "arrival_from": arrival_from, "arrival_to": arrival_to, "min_price": min_price, "max_price": max_price, "max_stops": max_stops, "adults": adults, "children": children, "infants": infants, "cabin": cabin, "sort": sort, "currency": currency, undefined: undefined})
+        return self._get("/search-multi", {"from": from_, "to": to, "date_from": date_from, "date_to": date_to, "return_from": return_from, "return_to": return_to, "departure_from": departure_from, "departure_to": departure_to, "arrival_from": arrival_from, "arrival_to": arrival_to, "min_price": min_price, "max_price": max_price, "max_stops": max_stops, "adults": adults, "children": children, "infants": infants, "cabin": cabin, "sort": sort, "currency": currency, "max_age": max_age})
 
     def _get(self, path: str, params: Dict[str, Any]) -> Dict[str, Any]:
         query = {}

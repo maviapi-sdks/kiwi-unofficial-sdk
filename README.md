@@ -204,9 +204,9 @@ Parameters:
 - `include_inactive` (string, optional): "true" also returns airports Kiwi sells no flights from (small airfields, military fields). One of: `false`, `true`. Example: `false`.
 - `limit` (integer, optional): Rows in one page, 1 to 50 (default 50).
 - `offset` (integer, optional): Rows to skip before the page starts (default 0).
-- `undefined` (string, optional)
-- `undefined` (string, optional)
-- `undefined` (string, optional)
+- `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
+- `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -303,9 +303,9 @@ Parameters:
 - `expand` (integer, optional): attach the top 3 itineraries (segments, airlines, booking link) to the destinations ranked 1 to N; 0 = none. Example: `0`.
 - `limit` (integer, optional): Rows in one page, 1 to 1000 (default 50).
 - `offset` (integer, optional): Rows to skip before the page starts (default 0).
-- `undefined` (string, optional)
-- `undefined` (string, optional)
-- `undefined` (string, optional)
+- `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
+- `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -454,7 +454,7 @@ Parameters:
 - `infants` (integer, optional): infant passengers, at most one per adult. Example: `0`.
 - `sort` (string, optional): order of the cities (and which flight sets the destination price): PRICE (cheapest first), POPULARITY, QUALITY, DURATION or DATE. The flight on each row is that city's cheapest itinerary. One of: `PRICE`, `POPULARITY`, `QUALITY`, `DURATION`, `DATE`. Example: `PRICE`.
 - `currency` (string, optional): price currency, 3-letter ISO code; min_price and max_price use it too. Example: `eur`.
-- `undefined` (string, optional)
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -650,9 +650,9 @@ Parameters:
 - `type` (string, optional): location type to search: city, airport, country, region or subdivision. One of: `city`, `airport`, `country`, `region`, `subdivision`. Example: `city`.
 - `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
 - `offset` (integer, optional): Rows to skip before the page starts (default 0).
-- `undefined` (string, optional)
-- `undefined` (string, optional)
-- `undefined` (string, optional)
+- `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
+- `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -724,7 +724,7 @@ Parameters:
 
 - `q` (string, optional): place name or code (case and accent insensitive). Example: `CRL`.
 - `type` (string, optional): optional filter, one type or a comma list of city, airport, country, subdivision, region, continent, autonomous_territory, special, tourist_region. Omit for every type.
-- `undefined` (string, optional)
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -794,7 +794,7 @@ Methods: `places_by_id` (Python, Ruby) · `placesById` (JavaScript/TypeScript, P
 Parameters:
 
 - `id` (string, required, in the path): a Kiwi location id: an airport code (CRL), a city id (london_gb), a country code (GB), a subdivision (FL_US), a continent (europe), or a search id (Airport:CRL, City:london_gb). Example: `CRL`.
-- `undefined` (string, optional)
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -855,7 +855,7 @@ Parameters:
 - `adults` (integer, optional): adult passengers (1-9). Example: `1`.
 - `children` (integer, optional): child passengers (0-8). Example: `0`.
 - `infants` (integer, optional): infant passengers, at most one per adult. Example: `0`.
-- `undefined` (string, optional)
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -967,9 +967,9 @@ Parameters:
 - `page` (integer, optional): which route sitemap to read, 0-based; Kiwi splits about 50k routes per file across many files. Example: `0`.
 - `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
 - `offset` (integer, optional): Rows to skip before the page starts (default 0).
-- `undefined` (string, optional)
-- `undefined` (string, optional)
-- `undefined` (string, optional)
+- `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
+- `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -1041,9 +1041,9 @@ Parameters:
 - `currency` (string, optional): price currency (ISO code). Example: `eur`.
 - `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
 - `offset` (integer, optional): Rows to skip before the page starts (default 0).
-- `undefined` (string, optional)
-- `undefined` (string, optional)
-- `undefined` (string, optional)
+- `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
+- `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -1200,7 +1200,7 @@ Parameters:
 - `cabin` (string, optional): cabin class. One of: `ECONOMY`, `PREMIUM_ECONOMY`, `BUSINESS`, `FIRST`. Example: `ECONOMY`.
 - `sort` (string, optional): order of the list: QUALITY (kiwi.com's best first, then the rest of what it has), PRICE (cheapest first) or DURATION (shortest first). One of: `QUALITY`, `PRICE`, `DURATION`. Example: `QUALITY`.
 - `currency` (string, optional): price currency, 3-letter ISO code; min_price and max_price use it too. Example: `eur`.
-- `undefined` (string, optional)
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -1372,7 +1372,7 @@ Parameters:
 - `cabin` (string, optional): cabin class. One of: `ECONOMY`, `PREMIUM_ECONOMY`, `BUSINESS`, `FIRST`. Example: `ECONOMY`.
 - `sort` (string, optional): PRICE or DURATION sort all itineraries; QUALITY keeps kiwi.com's ranking inside each part of the search (the best of each first), then price. One of: `QUALITY`, `PRICE`, `DURATION`. Example: `QUALITY`.
 - `currency` (string, optional): price currency, 3-letter ISO code; min_price and max_price use it too. Example: `eur`.
-- `undefined` (string, optional)
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>

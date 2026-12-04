@@ -42,9 +42,26 @@ export interface AirportsNearParams {
    * Rows to skip before the page starts (default 0)
    */
   "offset"?: number;
-  undefined?: string;
-  undefined?: string;
-  undefined?: string;
+  /**
+   * Row fields to keep in a list answer, comma separated (at most 50). A dot reaches
+   * into an object, or into each object of an array (venue.city). A name no row has is a
+   * 400 that lists the fields a row has
+   */
+  "fields"?: string;
+  /**
+   * pagination.next_cursor of the previous page, sent with the same other params: the
+   * next page of the same stored copy of the list, so a walk never skips or repeats a
+   * row when the cache refreshes or the site reorders. A cursor for other params is 400
+   * invalid_cursor; a copy that is gone is 410 cursor_expired (start again without
+   * cursor)
+   */
+  "cursor"?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface ExploreParams {
@@ -125,9 +142,26 @@ export interface ExploreParams {
    * Rows to skip before the page starts (default 0)
    */
   "offset"?: number;
-  undefined?: string;
-  undefined?: string;
-  undefined?: string;
+  /**
+   * Row fields to keep in a list answer, comma separated (at most 50). A dot reaches
+   * into an object, or into each object of an array (venue.city). A name no row has is a
+   * 400 that lists the fields a row has
+   */
+  "fields"?: string;
+  /**
+   * pagination.next_cursor of the previous page, sent with the same other params: the
+   * next page of the same stored copy of the list, so a walk never skips or repeats a
+   * row when the cache refreshes or the site reorders. A cursor for other params is 400
+   * invalid_cursor; a copy that is gone is 410 cursor_expired (start again without
+   * cursor)
+   */
+  "cursor"?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface ExploreDetailedParams {
@@ -193,7 +227,12 @@ export interface ExploreDetailedParams {
    * price currency, 3-letter ISO code; min_price and max_price use it too
    */
   "currency"?: string;
-  undefined?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface PlacesParams {
@@ -214,9 +253,26 @@ export interface PlacesParams {
    * Rows to skip before the page starts (default 0)
    */
   "offset"?: number;
-  undefined?: string;
-  undefined?: string;
-  undefined?: string;
+  /**
+   * Row fields to keep in a list answer, comma separated (at most 50). A dot reaches
+   * into an object, or into each object of an array (venue.city). A name no row has is a
+   * 400 that lists the fields a row has
+   */
+  "fields"?: string;
+  /**
+   * pagination.next_cursor of the previous page, sent with the same other params: the
+   * next page of the same stored copy of the list, so a walk never skips or repeats a
+   * row when the cache refreshes or the site reorders. A cursor for other params is 400
+   * invalid_cursor; a copy that is gone is 410 cursor_expired (start again without
+   * cursor)
+   */
+  "cursor"?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface PlacesAnyParams {
@@ -230,7 +286,12 @@ export interface PlacesAnyParams {
    * type
    */
   "type"?: string;
-  undefined?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface PlacesByIdParams {
@@ -240,7 +301,12 @@ export interface PlacesByIdParams {
    * City:london_gb)
    */
   "id": string;
-  undefined?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface RevalidateParams {
@@ -265,7 +331,12 @@ export interface RevalidateParams {
    * infant passengers, at most one per adult
    */
   "infants"?: number;
-  undefined?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface RoutesParams {
@@ -282,9 +353,26 @@ export interface RoutesParams {
    * Rows to skip before the page starts (default 0)
    */
   "offset"?: number;
-  undefined?: string;
-  undefined?: string;
-  undefined?: string;
+  /**
+   * Row fields to keep in a list answer, comma separated (at most 50). A dot reaches
+   * into an object, or into each object of an array (venue.city). A name no row has is a
+   * 400 that lists the fields a row has
+   */
+  "fields"?: string;
+  /**
+   * pagination.next_cursor of the previous page, sent with the same other params: the
+   * next page of the same stored copy of the list, so a walk never skips or repeats a
+   * row when the cache refreshes or the site reorders. A cursor for other params is 400
+   * invalid_cursor; a copy that is gone is 410 cursor_expired (start again without
+   * cursor)
+   */
+  "cursor"?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface SearchParams {
@@ -337,9 +425,26 @@ export interface SearchParams {
    * Rows to skip before the page starts (default 0)
    */
   "offset"?: number;
-  undefined?: string;
-  undefined?: string;
-  undefined?: string;
+  /**
+   * Row fields to keep in a list answer, comma separated (at most 50). A dot reaches
+   * into an object, or into each object of an array (venue.city). A name no row has is a
+   * 400 that lists the fields a row has
+   */
+  "fields"?: string;
+  /**
+   * pagination.next_cursor of the previous page, sent with the same other params: the
+   * next page of the same stored copy of the list, so a walk never skips or repeats a
+   * row when the cache refreshes or the site reorders. A cursor for other params is 400
+   * invalid_cursor; a copy that is gone is 410 cursor_expired (start again without
+   * cursor)
+   */
+  "cursor"?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface SearchFlexibleParams {
@@ -410,7 +515,12 @@ export interface SearchFlexibleParams {
    * price currency, 3-letter ISO code; min_price and max_price use it too
    */
   "currency"?: string;
-  undefined?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface SearchMultiParams {
@@ -501,7 +611,12 @@ export interface SearchMultiParams {
    * price currency, 3-letter ISO code; min_price and max_price use it too
    */
   "currency"?: string;
-  undefined?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export declare class KiwiClient {
@@ -521,9 +636,17 @@ export declare class KiwiClient {
    *     from (small airfields, military fields). One of: false, true
    *   limit (integer): Rows in one page, 1 to 50 (default 50)
    *   offset (integer): Rows to skip before the page starts (default 0)
-   *   undefined (string)
-   *   undefined (string)
-   *   undefined (string)
+   *   fields (string): Row fields to keep in a list answer, comma separated (at most
+   *     50). A dot reaches into an object, or into each object of an array (venue.city).
+   *     A name no row has is a 400 that lists the fields a row has
+   *   cursor (string): pagination.next_cursor of the previous page, sent with the same
+   *     other params: the next page of the same stored copy of the list, so a walk never
+   *     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+   *     for other params is 400 invalid_cursor; a copy that is gone is 410
+   *     cursor_expired (start again without cursor)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   airportsNear(params?: AirportsNearParams): Promise<Record<string, any>>;
   /**
@@ -567,9 +690,17 @@ export declare class KiwiClient {
    *     link) to the destinations ranked 1 to N; 0 = none
    *   limit (integer): Rows in one page, 1 to 1000 (default 50)
    *   offset (integer): Rows to skip before the page starts (default 0)
-   *   undefined (string)
-   *   undefined (string)
-   *   undefined (string)
+   *   fields (string): Row fields to keep in a list answer, comma separated (at most
+   *     50). A dot reaches into an object, or into each object of an array (venue.city).
+   *     A name no row has is a 400 that lists the fields a row has
+   *   cursor (string): pagination.next_cursor of the previous page, sent with the same
+   *     other params: the next page of the same stored copy of the list, so a walk never
+   *     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+   *     for other params is 400 invalid_cursor; a copy that is gone is 410
+   *     cursor_expired (start again without cursor)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   explore(params?: ExploreParams): Promise<Record<string, any>>;
   /**
@@ -609,7 +740,9 @@ export declare class KiwiClient {
    *     QUALITY, DURATION, DATE
    *   currency (string): price currency, 3-letter ISO code; min_price and max_price
    *     use it too
-   *   undefined (string)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   exploreDetailed(params?: ExploreDetailedParams): Promise<Record<string, any>>;
   /**
@@ -623,9 +756,17 @@ export declare class KiwiClient {
    *     subdivision. One of: city, airport, country, region, subdivision
    *   limit (integer): Rows in one page, 1 to 200 (default 50)
    *   offset (integer): Rows to skip before the page starts (default 0)
-   *   undefined (string)
-   *   undefined (string)
-   *   undefined (string)
+   *   fields (string): Row fields to keep in a list answer, comma separated (at most
+   *     50). A dot reaches into an object, or into each object of an array (venue.city).
+   *     A name no row has is a 400 that lists the fields a row has
+   *   cursor (string): pagination.next_cursor of the previous page, sent with the same
+   *     other params: the next page of the same stored copy of the list, so a walk never
+   *     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+   *     for other params is 400 invalid_cursor; a copy that is gone is 410
+   *     cursor_expired (start again without cursor)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   places(params?: PlacesParams): Promise<Record<string, any>>;
   /**
@@ -639,7 +780,9 @@ export declare class KiwiClient {
    *   type (string): optional filter, one type or a comma list of city, airport,
    *     country, subdivision, region, continent, autonomous_territory, special,
    *     tourist_region. Omit for every type
-   *   undefined (string)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   placesAny(params?: PlacesAnyParams): Promise<Record<string, any>>;
   /**
@@ -652,7 +795,9 @@ export declare class KiwiClient {
    *   id (string, required): a Kiwi location id: an airport code (CRL), a city id
    *     (london_gb), a country code (GB), a subdivision (FL_US), a continent (europe),
    *     or a search id (Airport:CRL, City:london_gb)
-   *   undefined (string)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   placesById(params: PlacesByIdParams): Promise<Record<string, any>>;
   /**
@@ -670,7 +815,9 @@ export declare class KiwiClient {
    *   adults (integer): adult passengers (1-9)
    *   children (integer): child passengers (0-8)
    *   infants (integer): infant passengers, at most one per adult
-   *   undefined (string)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   revalidate(params?: RevalidateParams): Promise<Record<string, any>>;
   /**
@@ -684,9 +831,17 @@ export declare class KiwiClient {
    *     routes per file across many files
    *   limit (integer): Rows in one page, 1 to 200 (default 50)
    *   offset (integer): Rows to skip before the page starts (default 0)
-   *   undefined (string)
-   *   undefined (string)
-   *   undefined (string)
+   *   fields (string): Row fields to keep in a list answer, comma separated (at most
+   *     50). A dot reaches into an object, or into each object of an array (venue.city).
+   *     A name no row has is a 400 that lists the fields a row has
+   *   cursor (string): pagination.next_cursor of the previous page, sent with the same
+   *     other params: the next page of the same stored copy of the list, so a walk never
+   *     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+   *     for other params is 400 invalid_cursor; a copy that is gone is 410
+   *     cursor_expired (start again without cursor)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   routes(params?: RoutesParams): Promise<Record<string, any>>;
   /**
@@ -713,9 +868,17 @@ export declare class KiwiClient {
    *   currency (string): price currency (ISO code)
    *   limit (integer): Rows in one page, 1 to 200 (default 50)
    *   offset (integer): Rows to skip before the page starts (default 0)
-   *   undefined (string)
-   *   undefined (string)
-   *   undefined (string)
+   *   fields (string): Row fields to keep in a list answer, comma separated (at most
+   *     50). A dot reaches into an object, or into each object of an array (venue.city).
+   *     A name no row has is a 400 that lists the fields a row has
+   *   cursor (string): pagination.next_cursor of the previous page, sent with the same
+   *     other params: the next page of the same stored copy of the list, so a walk never
+   *     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+   *     for other params is 400 invalid_cursor; a copy that is gone is 410
+   *     cursor_expired (start again without cursor)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   search(params?: SearchParams): Promise<Record<string, any>>;
   /**
@@ -757,7 +920,9 @@ export declare class KiwiClient {
    *     QUALITY, PRICE, DURATION
    *   currency (string): price currency, 3-letter ISO code; min_price and max_price
    *     use it too
-   *   undefined (string)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   searchFlexible(params?: SearchFlexibleParams): Promise<Record<string, any>>;
   /**
@@ -807,7 +972,9 @@ export declare class KiwiClient {
    *     of: QUALITY, PRICE, DURATION
    *   currency (string): price currency, 3-letter ISO code; min_price and max_price
    *     use it too
-   *   undefined (string)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   searchMulti(params?: SearchMultiParams): Promise<Record<string, any>>;
 }

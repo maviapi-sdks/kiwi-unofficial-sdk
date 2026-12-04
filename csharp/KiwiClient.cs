@@ -53,9 +53,17 @@ public class KiwiClient
     //     from (small airfields, military fields). One of: false, true
     //   limit (integer): Rows in one page, 1 to 50 (default 50)
     //   offset (integer): Rows to skip before the page starts (default 0)
-    //   undefined (string)
-    //   undefined (string)
-    //   undefined (string)
+    //   fields (string): Row fields to keep in a list answer, comma separated (at most
+    //     50). A dot reaches into an object, or into each object of an array (venue.city).
+    //     A name no row has is a 400 that lists the fields a row has
+    //   cursor (string): pagination.next_cursor of the previous page, sent with the same
+    //     other params: the next page of the same stored copy of the list, so a walk never
+    //     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+    //     for other params is 400 invalid_cursor; a copy that is gone is 410
+    //     cursor_expired (start again without cursor)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> AirportsNearAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/airports-near", parameters, cancellationToken);
 
@@ -99,9 +107,17 @@ public class KiwiClient
     //     link) to the destinations ranked 1 to N; 0 = none
     //   limit (integer): Rows in one page, 1 to 1000 (default 50)
     //   offset (integer): Rows to skip before the page starts (default 0)
-    //   undefined (string)
-    //   undefined (string)
-    //   undefined (string)
+    //   fields (string): Row fields to keep in a list answer, comma separated (at most
+    //     50). A dot reaches into an object, or into each object of an array (venue.city).
+    //     A name no row has is a 400 that lists the fields a row has
+    //   cursor (string): pagination.next_cursor of the previous page, sent with the same
+    //     other params: the next page of the same stored copy of the list, so a walk never
+    //     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+    //     for other params is 400 invalid_cursor; a copy that is gone is 410
+    //     cursor_expired (start again without cursor)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> ExploreAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/explore", parameters, cancellationToken);
 
@@ -141,7 +157,9 @@ public class KiwiClient
     //     QUALITY, DURATION, DATE
     //   currency (string): price currency, 3-letter ISO code; min_price and max_price
     //     use it too
-    //   undefined (string)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> ExploreDetailedAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/explore-detailed", parameters, cancellationToken);
 
@@ -155,9 +173,17 @@ public class KiwiClient
     //     subdivision. One of: city, airport, country, region, subdivision
     //   limit (integer): Rows in one page, 1 to 200 (default 50)
     //   offset (integer): Rows to skip before the page starts (default 0)
-    //   undefined (string)
-    //   undefined (string)
-    //   undefined (string)
+    //   fields (string): Row fields to keep in a list answer, comma separated (at most
+    //     50). A dot reaches into an object, or into each object of an array (venue.city).
+    //     A name no row has is a 400 that lists the fields a row has
+    //   cursor (string): pagination.next_cursor of the previous page, sent with the same
+    //     other params: the next page of the same stored copy of the list, so a walk never
+    //     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+    //     for other params is 400 invalid_cursor; a copy that is gone is 410
+    //     cursor_expired (start again without cursor)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> PlacesAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/places", parameters, cancellationToken);
 
@@ -171,7 +197,9 @@ public class KiwiClient
     //   type (string): optional filter, one type or a comma list of city, airport,
     //     country, subdivision, region, continent, autonomous_territory, special,
     //     tourist_region. Omit for every type
-    //   undefined (string)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> PlacesAnyAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/places-any", parameters, cancellationToken);
 
@@ -184,7 +212,9 @@ public class KiwiClient
     //   id (string, required): a Kiwi location id: an airport code (CRL), a city id
     //     (london_gb), a country code (GB), a subdivision (FL_US), a continent (europe),
     //     or a search id (Airport:CRL, City:london_gb)
-    //   undefined (string)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> PlacesByIdAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/places/{id}", parameters, cancellationToken, "id");
 
@@ -202,7 +232,9 @@ public class KiwiClient
     //   adults (integer): adult passengers (1-9)
     //   children (integer): child passengers (0-8)
     //   infants (integer): infant passengers, at most one per adult
-    //   undefined (string)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> RevalidateAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/revalidate", parameters, cancellationToken);
 
@@ -216,9 +248,17 @@ public class KiwiClient
     //     routes per file across many files
     //   limit (integer): Rows in one page, 1 to 200 (default 50)
     //   offset (integer): Rows to skip before the page starts (default 0)
-    //   undefined (string)
-    //   undefined (string)
-    //   undefined (string)
+    //   fields (string): Row fields to keep in a list answer, comma separated (at most
+    //     50). A dot reaches into an object, or into each object of an array (venue.city).
+    //     A name no row has is a 400 that lists the fields a row has
+    //   cursor (string): pagination.next_cursor of the previous page, sent with the same
+    //     other params: the next page of the same stored copy of the list, so a walk never
+    //     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+    //     for other params is 400 invalid_cursor; a copy that is gone is 410
+    //     cursor_expired (start again without cursor)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> RoutesAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/routes", parameters, cancellationToken);
 
@@ -245,9 +285,17 @@ public class KiwiClient
     //   currency (string): price currency (ISO code)
     //   limit (integer): Rows in one page, 1 to 200 (default 50)
     //   offset (integer): Rows to skip before the page starts (default 0)
-    //   undefined (string)
-    //   undefined (string)
-    //   undefined (string)
+    //   fields (string): Row fields to keep in a list answer, comma separated (at most
+    //     50). A dot reaches into an object, or into each object of an array (venue.city).
+    //     A name no row has is a 400 that lists the fields a row has
+    //   cursor (string): pagination.next_cursor of the previous page, sent with the same
+    //     other params: the next page of the same stored copy of the list, so a walk never
+    //     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+    //     for other params is 400 invalid_cursor; a copy that is gone is 410
+    //     cursor_expired (start again without cursor)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> SearchAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/search", parameters, cancellationToken);
 
@@ -289,7 +337,9 @@ public class KiwiClient
     //     QUALITY, PRICE, DURATION
     //   currency (string): price currency, 3-letter ISO code; min_price and max_price
     //     use it too
-    //   undefined (string)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> SearchFlexibleAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/search-flexible", parameters, cancellationToken);
 
@@ -339,7 +389,9 @@ public class KiwiClient
     //     of: QUALITY, PRICE, DURATION
     //   currency (string): price currency, 3-letter ISO code; min_price and max_price
     //     use it too
-    //   undefined (string)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> SearchMultiAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/search-multi", parameters, cancellationToken);
 
