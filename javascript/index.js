@@ -33,6 +33,10 @@ export class KiwiClient {
    * time zone and Kiwi popularity.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   airportsNear(params = {}) {
     return this.request("/airports-near", params, []);
@@ -46,6 +50,10 @@ export class KiwiClient {
    * Round trips include nights and return date.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   explore(params = {}) {
     return this.request("/explore", params, []);
@@ -59,6 +67,10 @@ export class KiwiClient {
    * trips include the return leg.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   exploreDetailed(params = {}) {
     return this.request("/explore-detailed", params, []);
@@ -68,6 +80,10 @@ export class KiwiClient {
    * Kiwi locations of one type matching a name or IATA code, best match first.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   places(params = {}) {
     return this.request("/places", params, []);
@@ -78,6 +94,10 @@ export class KiwiClient {
    * its country and a search_id for the flight searches.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   placesAny(params = {}) {
     return this.request("/places-any", params, []);
@@ -88,6 +108,10 @@ export class KiwiClient {
    * continent, time zone, population and coordinates.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   placesById(params) {
     return this.request("/places/{id}", params, ["id"]);
@@ -100,6 +124,10 @@ export class KiwiClient {
    * Never cached. Returns fetched_at and expires_at for the new quote.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   revalidate(params = {}) {
     return this.request("/revalidate", params, []);
@@ -110,6 +138,10 @@ export class KiwiClient {
    * in sitemap order.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   routes(params = {}) {
     return this.request("/routes", params, []);
@@ -121,6 +153,10 @@ export class KiwiClient {
    * (at most 25 per search).
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   search(params = {}) {
     return this.request("/search", params, []);
@@ -135,6 +171,10 @@ export class KiwiClient {
    * stops) to see the rest.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   searchFlexible(params = {}) {
     return this.request("/search-flexible", params, []);
@@ -149,6 +189,10 @@ export class KiwiClient {
    * none of the underlying searches was cut off.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   searchMulti(params = {}) {
     return this.request("/search-multi", params, []);

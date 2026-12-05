@@ -194,6 +194,8 @@ Airports within a radius of a point, nearest first, with distance, city, country
 
 Each successful request uses 5 credits.
 
+An answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.
+
 Methods: `airports_near` (Python, Ruby) · `airportsNear` (JavaScript/TypeScript, PHP, Java) · `AirportsNear` (Go) · `AirportsNearAsync` (C#)
 
 Parameters:
@@ -206,7 +208,7 @@ Parameters:
 - `offset` (integer, optional): Rows to skip before the page starts (default 0).
 - `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
 - `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
-- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -282,6 +284,8 @@ One row per city, in the order of sort; the set of cities differs a little per s
 
 Each successful request uses 5 credits.
 
+An answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.
+
 Methods: `explore` (Python, JavaScript/TypeScript, PHP, Ruby, Java) · `Explore` (Go) · `ExploreAsync` (C#)
 
 Parameters:
@@ -305,7 +309,7 @@ Parameters:
 - `offset` (integer, optional): Rows to skip before the page starts (default 0).
 - `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
 - `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
-- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -436,6 +440,8 @@ Same filters and destination fields as /explore. At most the first 200 cities. R
 
 Each successful request uses 5 credits.
 
+An answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.
+
 Methods: `explore_detailed` (Python, Ruby) · `exploreDetailed` (JavaScript/TypeScript, PHP, Java) · `ExploreDetailed` (Go) · `ExploreDetailedAsync` (C#)
 
 Parameters:
@@ -454,7 +460,7 @@ Parameters:
 - `infants` (integer, optional): infant passengers, at most one per adult. Example: `0`.
 - `sort` (string, optional): order of the cities (and which flight sets the destination price): PRICE (cheapest first), POPULARITY, QUALITY, DURATION or DATE. The flight on each row is that city's cheapest itinerary. One of: `PRICE`, `POPULARITY`, `QUALITY`, `DURATION`, `DATE`. Example: `PRICE`.
 - `currency` (string, optional): price currency, 3-letter ISO code; min_price and max_price use it too. Example: `eur`.
-- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -642,6 +648,8 @@ Kiwi locations of one type matching a name or IATA code, best match first.
 
 Each successful request uses 5 credits.
 
+An answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.
+
 Methods: `places` (Python, JavaScript/TypeScript, PHP, Ruby, Java) · `Places` (Go) · `PlacesAsync` (C#)
 
 Parameters:
@@ -652,7 +660,7 @@ Parameters:
 - `offset` (integer, optional): Rows to skip before the page starts (default 0).
 - `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
 - `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
-- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -718,13 +726,15 @@ Kiwi locations of every type matching a name or code, best match first; each row
 
 Each successful request uses 5 credits.
 
+An answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.
+
 Methods: `places_any` (Python, Ruby) · `placesAny` (JavaScript/TypeScript, PHP, Java) · `PlacesAny` (Go) · `PlacesAnyAsync` (C#)
 
 Parameters:
 
 - `q` (string, optional): place name or code (case and accent insensitive). Example: `CRL`.
 - `type` (string, optional): optional filter, one type or a comma list of city, airport, country, subdivision, region, continent, autonomous_territory, special, tourist_region. Omit for every type.
-- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -789,12 +799,14 @@ One Kiwi location by id or code: name, type, codes, city, country, region, conti
 
 Each successful request uses 5 credits.
 
+An answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.
+
 Methods: `places_by_id` (Python, Ruby) · `placesById` (JavaScript/TypeScript, PHP, Java) · `PlacesById` (Go) · `PlacesByIdAsync` (C#)
 
 Parameters:
 
 - `id` (string, required, in the path): a Kiwi location id: an airport code (CRL), a city id (london_gb), a country code (GB), a subdivision (FL_US), a continent (europe), or a search id (Airport:CRL, City:london_gb). Example: `CRL`.
-- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -846,6 +858,8 @@ Never cached. Returns fetched_at and expires_at for the new quote.
 
 Each successful request uses 5 credits.
 
+An answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.
+
 Methods: `revalidate` (Python, JavaScript/TypeScript, PHP, Ruby, Java) · `Revalidate` (Go) · `RevalidateAsync` (C#)
 
 Parameters:
@@ -855,7 +869,7 @@ Parameters:
 - `adults` (integer, optional): adult passengers (1-9). Example: `1`.
 - `children` (integer, optional): child passengers (0-8). Example: `0`.
 - `infants` (integer, optional): infant passengers, at most one per adult. Example: `0`.
-- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -960,6 +974,8 @@ Published city-pair routes (cheap-flights pages) from one of Kiwi's route sitema
 
 Each successful request uses 5 credits.
 
+An answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.
+
 Methods: `routes` (Python, JavaScript/TypeScript, PHP, Ruby, Java) · `Routes` (Go) · `RoutesAsync` (C#)
 
 Parameters:
@@ -969,7 +985,7 @@ Parameters:
 - `offset` (integer, optional): Rows to skip before the page starts (default 0).
 - `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
 - `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
-- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -1025,6 +1041,8 @@ Flight itineraries for one departure day (and optional return day): prices, airl
 
 Each successful request uses 5 credits.
 
+An answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.
+
 Methods: `search` (Python, JavaScript/TypeScript, PHP, Ruby, Java) · `Search` (Go) · `SearchAsync` (C#)
 
 Parameters:
@@ -1043,7 +1061,7 @@ Parameters:
 - `offset` (integer, optional): Rows to skip before the page starts (default 0).
 - `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
 - `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
-- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -1181,6 +1199,8 @@ At most cap (50) itineraries, in the order of sort. capped is true when kiwi.com
 
 Each successful request uses 5 credits.
 
+An answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.
+
 Methods: `search_flexible` (Python, Ruby) · `searchFlexible` (JavaScript/TypeScript, PHP, Java) · `SearchFlexible` (Go) · `SearchFlexibleAsync` (C#)
 
 Parameters:
@@ -1200,7 +1220,7 @@ Parameters:
 - `cabin` (string, optional): cabin class. One of: `ECONOMY`, `PREMIUM_ECONOMY`, `BUSINESS`, `FIRST`. Example: `ECONOMY`.
 - `sort` (string, optional): order of the list: QUALITY (kiwi.com's best first, then the rest of what it has), PRICE (cheapest first) or DURATION (shortest first). One of: `QUALITY`, `PRICE`, `DURATION`. Example: `QUALITY`.
 - `currency` (string, optional): price currency, 3-letter ISO code; min_price and max_price use it too. Example: `eur`.
-- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -1349,6 +1369,8 @@ Each itinerary names the origin and destination it matched, its fetch time and w
 
 Each successful request uses 5 credits.
 
+An answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.
+
 Methods: `search_multi` (Python, Ruby) · `searchMulti` (JavaScript/TypeScript, PHP, Java) · `SearchMulti` (Go) · `SearchMultiAsync` (C#)
 
 Parameters:
@@ -1372,7 +1394,7 @@ Parameters:
 - `cabin` (string, optional): cabin class. One of: `ECONOMY`, `PREMIUM_ECONOMY`, `BUSINESS`, `FIRST`. Example: `ECONOMY`.
 - `sort` (string, optional): PRICE or DURATION sort all itineraries; QUALITY keeps kiwi.com's ranking inside each part of the search (the best of each first), then price. One of: `QUALITY`, `PRICE`, `DURATION`. Example: `QUALITY`.
 - `currency` (string, optional): price currency, 3-letter ISO code; min_price and max_price use it too. Example: `eur`.
-- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>

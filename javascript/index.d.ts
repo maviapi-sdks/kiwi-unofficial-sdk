@@ -58,8 +58,9 @@ export interface AirportsNearParams {
   "cursor"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -158,8 +159,9 @@ export interface ExploreParams {
   "cursor"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -229,8 +231,9 @@ export interface ExploreDetailedParams {
   "currency"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -269,8 +272,9 @@ export interface PlacesParams {
   "cursor"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -288,8 +292,9 @@ export interface PlacesAnyParams {
   "type"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -303,8 +308,9 @@ export interface PlacesByIdParams {
   "id": string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -333,8 +339,9 @@ export interface RevalidateParams {
   "infants"?: number;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -369,8 +376,9 @@ export interface RoutesParams {
   "cursor"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -441,8 +449,9 @@ export interface SearchParams {
   "cursor"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -517,8 +526,9 @@ export interface SearchFlexibleParams {
   "currency"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -613,8 +623,9 @@ export interface SearchMultiParams {
   "currency"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -627,6 +638,10 @@ export declare class KiwiClient {
    * time zone and Kiwi popularity.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   lat (number): latitude of the point, decimal degrees
@@ -645,8 +660,9 @@ export declare class KiwiClient {
    *     for other params is 400 invalid_cursor; a copy that is gone is 410
    *     cursor_expired (start again without cursor)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   airportsNear(params?: AirportsNearParams): Promise<Record<string, any>>;
   /**
@@ -657,6 +673,10 @@ export declare class KiwiClient {
    * Round trips include nights and return date.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   from (string): origin. A 3-letter upper-case code is an airport (else a metro
@@ -699,8 +719,9 @@ export declare class KiwiClient {
    *     for other params is 400 invalid_cursor; a copy that is gone is 410
    *     cursor_expired (start again without cursor)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   explore(params?: ExploreParams): Promise<Record<string, any>>;
   /**
@@ -711,6 +732,10 @@ export declare class KiwiClient {
    * trips include the return leg.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   from (string): origin. A 3-letter upper-case code is an airport (else a metro
@@ -741,14 +766,19 @@ export declare class KiwiClient {
    *   currency (string): price currency, 3-letter ISO code; min_price and max_price
    *     use it too
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   exploreDetailed(params?: ExploreDetailedParams): Promise<Record<string, any>>;
   /**
    * Kiwi locations of one type matching a name or IATA code, best match first.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   q (string): search term (place name or IATA code)
@@ -765,8 +795,9 @@ export declare class KiwiClient {
    *     for other params is 400 invalid_cursor; a copy that is gone is 410
    *     cursor_expired (start again without cursor)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   places(params?: PlacesParams): Promise<Record<string, any>>;
   /**
@@ -775,14 +806,19 @@ export declare class KiwiClient {
    *
    * Each successful request uses 5 credits.
    *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
+   *
    * Parameters:
    *   q (string): place name or code (case and accent insensitive)
    *   type (string): optional filter, one type or a comma list of city, airport,
    *     country, subdivision, region, continent, autonomous_territory, special,
    *     tourist_region. Omit for every type
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   placesAny(params?: PlacesAnyParams): Promise<Record<string, any>>;
   /**
@@ -791,13 +827,18 @@ export declare class KiwiClient {
    *
    * Each successful request uses 5 credits.
    *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
+   *
    * Parameters:
    *   id (string, required): a Kiwi location id: an airport code (CRL), a city id
    *     (london_gb), a country code (GB), a subdivision (FL_US), a continent (europe),
    *     or a search id (Airport:CRL, City:london_gb)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   placesById(params: PlacesByIdParams): Promise<Record<string, any>>;
   /**
@@ -808,6 +849,10 @@ export declare class KiwiClient {
    *
    * Each successful request uses 5 credits.
    *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
+   *
    * Parameters:
    *   id (string): the itinerary id (`id`) of a search row, one-way or return
    *   currency (string): price currency, 3-letter ISO code; pass the currency of the
@@ -816,8 +861,9 @@ export declare class KiwiClient {
    *   children (integer): child passengers (0-8)
    *   infants (integer): infant passengers, at most one per adult
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   revalidate(params?: RevalidateParams): Promise<Record<string, any>>;
   /**
@@ -825,6 +871,10 @@ export declare class KiwiClient {
    * in sitemap order.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   page (integer): which route sitemap to read, 0-based; Kiwi splits about 50k
@@ -840,8 +890,9 @@ export declare class KiwiClient {
    *     for other params is 400 invalid_cursor; a copy that is gone is 410
    *     cursor_expired (start again without cursor)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   routes(params?: RoutesParams): Promise<Record<string, any>>;
   /**
@@ -850,6 +901,10 @@ export declare class KiwiClient {
    * (at most 25 per search).
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   from (string): origin: place name, IATA code or Kiwi id (london, LHR,
@@ -877,8 +932,9 @@ export declare class KiwiClient {
    *     for other params is 400 invalid_cursor; a copy that is gone is 410
    *     cursor_expired (start again without cursor)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   search(params?: SearchParams): Promise<Record<string, any>>;
   /**
@@ -890,6 +946,10 @@ export declare class KiwiClient {
    * stops) to see the rest.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   from (string): origin. A 3-letter upper-case code is an airport, searched
@@ -921,8 +981,9 @@ export declare class KiwiClient {
    *   currency (string): price currency, 3-letter ISO code; min_price and max_price
    *     use it too
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   searchFlexible(params?: SearchFlexibleParams): Promise<Record<string, any>>;
   /**
@@ -934,6 +995,10 @@ export declare class KiwiClient {
    * none of the underlying searches was cut off.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   from (string): origin: one place or a comma list of up to 3 (BRU,CRL or
@@ -973,8 +1038,9 @@ export declare class KiwiClient {
    *   currency (string): price currency, 3-letter ISO code; min_price and max_price
    *     use it too
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   searchMulti(params?: SearchMultiParams): Promise<Record<string, any>>;
 }

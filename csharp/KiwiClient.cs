@@ -45,6 +45,10 @@ public class KiwiClient
     //
     // Each successful request uses 5 credits.
     //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
+    //
     // Parameters:
     //   lat (number): latitude of the point, decimal degrees
     //   lon (number): longitude of the point, decimal degrees
@@ -62,8 +66,9 @@ public class KiwiClient
     //     for other params is 400 invalid_cursor; a copy that is gone is 410
     //     cursor_expired (start again without cursor)
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> AirportsNearAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/airports-near", parameters, cancellationToken);
 
@@ -74,6 +79,10 @@ public class KiwiClient
     // Round trips include nights and return date.
     //
     // Each successful request uses 5 credits.
+    //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
     //
     // Parameters:
     //   from (string): origin. A 3-letter upper-case code is an airport (else a metro
@@ -116,8 +125,9 @@ public class KiwiClient
     //     for other params is 400 invalid_cursor; a copy that is gone is 410
     //     cursor_expired (start again without cursor)
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> ExploreAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/explore", parameters, cancellationToken);
 
@@ -128,6 +138,10 @@ public class KiwiClient
     // trips include the return leg.
     //
     // Each successful request uses 5 credits.
+    //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
     //
     // Parameters:
     //   from (string): origin. A 3-letter upper-case code is an airport (else a metro
@@ -158,14 +172,19 @@ public class KiwiClient
     //   currency (string): price currency, 3-letter ISO code; min_price and max_price
     //     use it too
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> ExploreDetailedAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/explore-detailed", parameters, cancellationToken);
 
     // Kiwi locations of one type matching a name or IATA code, best match first.
     //
     // Each successful request uses 5 credits.
+    //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
     //
     // Parameters:
     //   q (string): search term (place name or IATA code)
@@ -182,8 +201,9 @@ public class KiwiClient
     //     for other params is 400 invalid_cursor; a copy that is gone is 410
     //     cursor_expired (start again without cursor)
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> PlacesAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/places", parameters, cancellationToken);
 
@@ -192,14 +212,19 @@ public class KiwiClient
     //
     // Each successful request uses 5 credits.
     //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
+    //
     // Parameters:
     //   q (string): place name or code (case and accent insensitive)
     //   type (string): optional filter, one type or a comma list of city, airport,
     //     country, subdivision, region, continent, autonomous_territory, special,
     //     tourist_region. Omit for every type
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> PlacesAnyAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/places-any", parameters, cancellationToken);
 
@@ -208,13 +233,18 @@ public class KiwiClient
     //
     // Each successful request uses 5 credits.
     //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
+    //
     // Parameters:
     //   id (string, required): a Kiwi location id: an airport code (CRL), a city id
     //     (london_gb), a country code (GB), a subdivision (FL_US), a continent (europe),
     //     or a search id (Airport:CRL, City:london_gb)
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> PlacesByIdAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/places/{id}", parameters, cancellationToken, "id");
 
@@ -225,6 +255,10 @@ public class KiwiClient
     //
     // Each successful request uses 5 credits.
     //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
+    //
     // Parameters:
     //   id (string): the itinerary id (`id`) of a search row, one-way or return
     //   currency (string): price currency, 3-letter ISO code; pass the currency of the
@@ -233,8 +267,9 @@ public class KiwiClient
     //   children (integer): child passengers (0-8)
     //   infants (integer): infant passengers, at most one per adult
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> RevalidateAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/revalidate", parameters, cancellationToken);
 
@@ -242,6 +277,10 @@ public class KiwiClient
     // in sitemap order.
     //
     // Each successful request uses 5 credits.
+    //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
     //
     // Parameters:
     //   page (integer): which route sitemap to read, 0-based; Kiwi splits about 50k
@@ -257,8 +296,9 @@ public class KiwiClient
     //     for other params is 400 invalid_cursor; a copy that is gone is 410
     //     cursor_expired (start again without cursor)
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> RoutesAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/routes", parameters, cancellationToken);
 
@@ -267,6 +307,10 @@ public class KiwiClient
     // (at most 25 per search).
     //
     // Each successful request uses 5 credits.
+    //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
     //
     // Parameters:
     //   from (string): origin: place name, IATA code or Kiwi id (london, LHR,
@@ -294,8 +338,9 @@ public class KiwiClient
     //     for other params is 400 invalid_cursor; a copy that is gone is 410
     //     cursor_expired (start again without cursor)
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> SearchAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/search", parameters, cancellationToken);
 
@@ -307,6 +352,10 @@ public class KiwiClient
     // stops) to see the rest.
     //
     // Each successful request uses 5 credits.
+    //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
     //
     // Parameters:
     //   from (string): origin. A 3-letter upper-case code is an airport, searched
@@ -338,8 +387,9 @@ public class KiwiClient
     //   currency (string): price currency, 3-letter ISO code; min_price and max_price
     //     use it too
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> SearchFlexibleAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/search-flexible", parameters, cancellationToken);
 
@@ -351,6 +401,10 @@ public class KiwiClient
     // none of the underlying searches was cut off.
     //
     // Each successful request uses 5 credits.
+    //
+    // An answer is kept up to 6 hours and given again to the same request; `age` (or the
+    // `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+    // `max_age=0` to read the site now.
     //
     // Parameters:
     //   from (string): origin: one place or a comma list of up to 3 (BRU,CRL or
@@ -390,8 +444,9 @@ public class KiwiClient
     //   currency (string): price currency, 3-letter ISO code; min_price and max_price
     //     use it too
     //   max_age (integer): Serve a stored answer only when it was read at most this many
-    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-    //     other value is 400 invalid_max_age
+    //     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+    //     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+    //     refresh=true. Any other value is 400 invalid_max_age
     public Task<JsonElement> SearchMultiAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/search-multi", parameters, cancellationToken);
 

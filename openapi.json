@@ -25,8 +25,9 @@
       "get": {
         "operationId": "airportsNear",
         "summary": "Airports Near",
-        "description": "Airports within a radius of a point, nearest first, with distance, city, country, time zone and Kiwi popularity.\n\nEach successful request uses 5 credits.",
+        "description": "Airports within a radius of a point, nearest first, with distance, city, country, time zone and Kiwi popularity.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "lat",
@@ -479,8 +480,9 @@
       "get": {
         "operationId": "explore",
         "summary": "Explore",
-        "description": "The cheapest flight to every destination city from a place, like kiwi.com's 'anywhere' search.\n\nOne row per city, in the order of sort; the set of cities differs a little per sort. Round trips include nights and return date.\n\nEach successful request uses 5 credits.",
+        "description": "The cheapest flight to every destination city from a place, like kiwi.com's 'anywhere' search.\n\nOne row per city, in the order of sort; the set of cities differs a little per sort. Round trips include nights and return date.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "from",
@@ -1380,8 +1382,9 @@
       "get": {
         "operationId": "exploreDetailed",
         "summary": "Explore V2",
-        "description": "The cheapest flight to every destination city from a place, with that flight's details on every row.\n\nSame filters and destination fields as /explore. At most the first 200 cities. Round trips include the return leg.\n\nEach successful request uses 5 credits.",
+        "description": "The cheapest flight to every destination city from a place, with that flight's details on every row.\n\nSame filters and destination fields as /explore. At most the first 200 cities. Round trips include the return leg.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "from",
@@ -2596,8 +2599,9 @@
       "get": {
         "operationId": "places",
         "summary": "Places",
-        "description": "Kiwi locations of one type matching a name or IATA code, best match first.\n\nEach successful request uses 5 credits.",
+        "description": "Kiwi locations of one type matching a name or IATA code, best match first.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "q",
@@ -2984,8 +2988,9 @@
       "get": {
         "operationId": "placesAny",
         "summary": "Places V2",
-        "description": "Kiwi locations of every type matching a name or code, best match first; each row has its country and a search_id for the flight searches.\n\nEach successful request uses 5 credits.",
+        "description": "Kiwi locations of every type matching a name or code, best match first; each row has its country and a search_id for the flight searches.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "q",
@@ -3352,8 +3357,9 @@
       "get": {
         "operationId": "placesById",
         "summary": "Place",
-        "description": "One Kiwi location by id or code: name, type, codes, city, country, region, continent, time zone, population and coordinates.\n\nEach successful request uses 5 credits.",
+        "description": "One Kiwi location by id or code: name, type, codes, city, country, region, continent, time zone, population and coordinates.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "id",
@@ -3624,8 +3630,9 @@
       "get": {
         "operationId": "revalidate",
         "summary": "Revalidate",
-        "description": "Checks one itinerary from a search again before booking: still on sale, current total price and a fresh booking link.\n\nNever cached. Returns fetched_at and expires_at for the new quote.\n\nEach successful request uses 5 credits.",
+        "description": "Checks one itinerary from a search again before booking: still on sale, current total price and a fresh booking link.\n\nNever cached. Returns fetched_at and expires_at for the new quote.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "id",
@@ -4276,8 +4283,9 @@
       "get": {
         "operationId": "routes",
         "summary": "Routes",
-        "description": "Published city-pair routes (cheap-flights pages) from one of Kiwi's route sitemaps, in sitemap order.\n\nEach successful request uses 5 credits.",
+        "description": "Published city-pair routes (cheap-flights pages) from one of Kiwi's route sitemaps, in sitemap order.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "page",
@@ -4582,8 +4590,9 @@
       "get": {
         "operationId": "search",
         "summary": "Search",
-        "description": "Flight itineraries for one departure day (and optional return day): prices, airlines, segments, local and UTC times and booking links, as kiwi.com ranks them (at most 25 per search).\n\nEach successful request uses 5 credits.",
+        "description": "Flight itineraries for one departure day (and optional return day): prices, airlines, segments, local and UTC times and booking links, as kiwi.com ranks them (at most 25 per search).\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "from",
@@ -5468,8 +5477,9 @@
       "get": {
         "operationId": "searchFlexible",
         "summary": "Search V2",
-        "description": "Flight itineraries for departure (and optional return) date windows, with prices, airlines and booking links.\n\nAt most cap (50) itineraries, in the order of sort. capped is true when kiwi.com had more for the search than were returned, so narrow the search (dates, places, price, stops) to see the rest.\n\nEach successful request uses 5 credits.",
+        "description": "Flight itineraries for departure (and optional return) date windows, with prices, airlines and booking links.\n\nAt most cap (50) itineraries, in the order of sort. capped is true when kiwi.com had more for the search than were returned, so narrow the search (dates, places, price, stops) to see the rest.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "from",
@@ -6469,8 +6479,9 @@
       "get": {
         "operationId": "searchMulti",
         "summary": "Search V3",
-        "description": "Every itinerary kiwi.com has for up to 3 origins and 3 destinations over departure (and return) date windows.\n\nEach itinerary names the origin and destination it matched, its fetch time and when its quoted price expires. total_estimate counts them and total_exact says whether none of the underlying searches was cut off.\n\nEach successful request uses 5 credits.",
+        "description": "Every itinerary kiwi.com has for up to 3 origins and 3 destinations over departure (and return) date windows.\n\nEach itinerary names the origin and destination it matched, its fetch time and when its quoted price expires. total_estimate counts them and total_exact says whether none of the underlying searches was cut off.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "from",
@@ -7742,7 +7753,7 @@
         "name": "max_age",
         "in": "query",
         "required": false,
-        "description": "Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.",
+        "description": "Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.",
         "schema": {
           "type": "integer",
           "minimum": 0,
